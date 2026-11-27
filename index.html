@@ -2,203 +2,367 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quiz · Sociología e Interculturalidad</title>
-<meta name="description" content="Juego de preguntas para repasar el curso de Sociología e Interculturalidad.">
+<meta name="description" content="Juego de preguntas con pistas para repasar Sociología e Interculturalidad.">
+<meta name="theme-color" content="#1b1446">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌎</text></svg>">
 <style>
   :root{
-    --bg1:#1b1446; --bg2:#3a1c71; --card:#ffffff; --ink:#1d1b2f; --muted:#6b6785;
-    --a:#e63946; --b:#1d7bd8; --c:#f2a516; --d:#2a9d5c;
-    --ok:#22c55e; --bad:#ef4444; --gold:#ffd23f;
+    --ink:#1d1b2f; --muted:#6b6785; --line:#ece9f7;
+    --a:#ef476f; --b:#118ab2; --c:#f4a259; --d:#06a77d;
+    --ok:#22c55e; --bad:#ef4444; --gold:#ffd23f; --violet:#6d4aff;
+    --glass:rgba(255,255,255,.09); --glass-b:rgba(255,255,255,.16);
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
-  body{
-    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    color:#fff;background:radial-gradient(1200px 800px at 20% 0%,#5b2a9a 0%,transparent 60%),
-      radial-gradient(900px 700px at 100% 100%,#0f5c8c 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));
-    background-attachment:fixed;min-height:100vh;
-  }
-  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:#fff;
+    background:linear-gradient(160deg,#160f3d,#2d1663 55%,#0e3f63);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+  /* fondo animado */
+  .blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+  .blobs i:nth-child(1){width:420px;height:420px;background:#7b2ff7;left:-120px;top:-100px}
+  .blobs i:nth-child(2){width:360px;height:360px;background:#f72585;right:-120px;top:30%;animation-duration:22s}
+  .blobs i:nth-child(3){width:380px;height:380px;background:#4cc9f0;left:20%;bottom:-160px;animation-duration:26s}
+  @keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+  .floaters span{position:fixed;z-index:-1;font-size:28px;opacity:.16;animation:up linear infinite;pointer-events:none}
+  @keyframes up{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+
+  .wrap{max-width:900px;margin:0 auto;padding:16px 16px 48px;min-height:100vh;display:flex;flex-direction:column}
   .screen{display:none;flex:1;flex-direction:column}
-  .screen.on{display:flex;animation:pop .35s ease}
-  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-  h1{font-size:clamp(28px,6vw,46px);margin:.2em 0 .1em;line-height:1.05;letter-spacing:-.5px}
-  .tag{display:inline-block;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.3px}
-  .sub{color:#d9d4ff;font-size:17px;margin:.3em 0 1.4em}
-  .logo{font-size:64px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));animation:float 3s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-8px) rotate(-4deg)}}
-  .panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;backdrop-filter:blur(6px)}
-  label.small{font-size:13px;color:#cfc8ff;font-weight:600;display:block;margin-bottom:6px}
-  input[type=text]{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid transparent;outline:none;background:#fff;color:var(--ink)}
-  input[type=text]:focus{border-color:var(--gold)}
-  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
-  .mode{cursor:pointer;border:none;text-align:left;color:#fff;border-radius:18px;padding:16px;font:inherit;
-    box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .1s, box-shadow .1s}
-  .mode:hover{transform:translateY(-2px)}
-  .mode:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-  .mode b{display:block;font-size:19px;margin:4px 0}
-  .mode span{font-size:13.5px;opacity:.92}
-  .mode .ic{font-size:28px}
-  .m1{background:linear-gradient(135deg,#ff6b6b,#e63946)}
-  .m2{background:linear-gradient(135deg,#4facfe,#1d7bd8)}
-  .m3{background:linear-gradient(135deg,#ffb347,#f08a00)}
-  .m4{background:linear-gradient(135deg,#43e97b,#1f9d55)}
+  .screen.on{display:flex;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(30px,6.4vw,50px);margin:.15em 0 .1em;line-height:1.04;letter-spacing:-.8px}
+  h1 .grad{background:linear-gradient(90deg,#ffd23f,#ff7eb3,#7afcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{margin:0 0 10px;font-size:18px}
+  .tag{display:inline-block;background:var(--glass-b);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.6px}
+  .sub{color:#ddd8ff;font-size:16.5px;margin:.4em 0 1.2em;line-height:1.5}
+  .panel{background:var(--glass);border:1px solid var(--glass-b);border-radius:22px;padding:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:14px}
+  .lbl{font-size:12.5px;color:#cfc8ff;font-weight:800;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:8px}
   .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .spacer{flex:1}
-  .btn{cursor:pointer;border:none;font:inherit;font-weight:700;font-size:16px;padding:12px 18px;border-radius:14px;color:var(--ink);background:#fff;
+  .hero{display:flex;gap:16px;align-items:center;margin:4px 0 6px}
+  .logo{font-size:70px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4));animation:float 3s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px) rotate(-6deg)}}
+
+  input[type=text]{flex:1;min-width:180px;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid transparent;outline:none;background:#fff;color:var(--ink);font-weight:600}
+  input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,210,63,.25)}
+  .avatars{display:flex;gap:6px;flex-wrap:wrap}
+  .av{cursor:pointer;width:44px;height:44px;border-radius:14px;border:2px solid transparent;background:var(--glass-b);font-size:24px;display:grid;place-items:center;transition:transform .15s}
+  .av:hover{transform:scale(1.1)}
+  .av.sel{border-color:var(--gold);background:rgba(255,210,63,.22);transform:scale(1.08)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chipt{cursor:pointer;border:2px solid var(--glass-b);background:transparent;color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:999px;transition:all .15s}
+  .chipt.sel{background:#fff;color:var(--ink);border-color:#fff}
+  .chipt small{opacity:.6;font-weight:600}
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .mode{cursor:pointer;border:none;text-align:left;color:#fff;border-radius:20px;padding:16px;font:inherit;position:relative;overflow:hidden;
+    box-shadow:0 6px 0 rgba(0,0,0,.28);transition:transform .12s, box-shadow .12s}
+  .mode::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+  .mode:hover{transform:translateY(-3px) rotate(-.4deg)}
+  .mode:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+  .mode b{display:block;font-size:19px;margin:4px 0}
+  .mode span{font-size:13.5px;opacity:.95;line-height:1.35}
+  .mode .ic{font-size:30px}
+  .m1{background:linear-gradient(135deg,#ff6b8b,#d6336c)} .m2{background:linear-gradient(135deg,#4facfe,#1767c2)}
+  .m3{background:linear-gradient(135deg,#ffb347,#e07b00)} .m4{background:linear-gradient(135deg,#43e97b,#11998e)}
+  .m5{background:linear-gradient(135deg,#b06ab3,#4568dc)}
+  .btn{cursor:pointer;border:none;font:inherit;font-weight:800;font-size:15.5px;padding:12px 18px;border-radius:14px;color:var(--ink);background:#fff;
     box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .1s, box-shadow .1s}
   .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-  .btn.gold{background:var(--gold)}
-  .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
-  .best{font-size:14px;color:#d9d4ff;margin-top:14px}
+  .btn.gold{background:var(--gold)} .btn.ghost{background:var(--glass-b);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .best{font-size:13.5px;color:#d9d4ff;margin-top:12px;line-height:1.6}
+  .icon-btn{cursor:pointer;border:none;background:var(--glass-b);color:#fff;border-radius:12px;width:42px;height:42px;font-size:18px;transition:transform .1s}
+  .icon-btn:active{transform:scale(.92)}
+  .foot{text-align:center;font-size:12.5px;color:#bdb6ec;margin-top:18px}
+  kbd{background:var(--glass-b);border-radius:6px;padding:1px 6px;font-family:inherit;font-size:12px}
+
   /* HUD */
-  .hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-  .chip{background:rgba(255,255,255,.12);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;white-space:nowrap}
-  .chip.score{background:var(--gold);color:var(--ink)}
-  .chip.streak{background:linear-gradient(90deg,#ff512f,#f09819)}
-  .lives{letter-spacing:2px}
-  .bar{height:10px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin-bottom:14px}
-  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#43e97b,#38f9d7);border-radius:999px;transition:width .3s}
-  .qcard{background:var(--card);color:var(--ink);border-radius:22px;padding:22px 20px 20px;box-shadow:0 14px 40px rgba(0,0,0,.35);position:relative}
-  .qmeta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:8px;gap:8px}
-  .topic{background:#efeafe;color:#5b3fd1;padding:4px 10px;border-radius:999px}
-  .qtext{font-size:clamp(19px,3.6vw,25px);font-weight:800;line-height:1.3;margin:4px 0 2px}
-  .timer{position:relative;width:54px;height:54px;flex:none}
+  .hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .chip{background:var(--glass-b);border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+  .chip.score{background:var(--gold);color:var(--ink);transition:transform .2s}
+  .chip.score.bump{transform:scale(1.18)}
+  .chip.level{background:linear-gradient(90deg,#7b2ff7,#f72585)}
+  .player{display:flex;align-items:center;gap:6px}
+  .bar{height:12px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin-bottom:8px;position:relative}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#43e97b,#38f9d7,#4cc9f0);border-radius:999px;transition:width .4s}
+  .combo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#ffd9a0;margin-bottom:12px;min-height:22px}
+  .combo .meter{flex:1;max-width:220px;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .combo .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff512f,#f09819,#ffd23f);transition:width .3s}
+  .combo.hot{animation:glow 1s ease-in-out infinite alternate}
+  @keyframes glow{to{filter:drop-shadow(0 0 8px #ff9f1c)}}
+
+  .qcard{background:#fff;color:var(--ink);border-radius:26px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.4);position:relative;overflow:hidden}
+  .qcard::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--tc,#6d4aff)}
+  .qcard.in{animation:cardin .45s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes cardin{from{opacity:0;transform:translateX(40px) rotate(2deg)}to{opacity:1;transform:none}}
+  .qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .topic{background:var(--tcl,#efeafe);color:var(--tc,#5b3fd1);padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800}
+  .qtext{font-size:clamp(19px,3.5vw,25px);font-weight:850;line-height:1.3;margin:6px 0 4px}
+  .timer{position:relative;width:58px;height:58px;flex:none}
   .timer svg{transform:rotate(-90deg)}
-  .timer .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:18px;color:var(--ink)}
-  .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-  @media (max-width:620px){.answers{grid-template-columns:1fr}}
-  .ans{cursor:pointer;border:none;font:inherit;color:#fff;text-align:left;border-radius:16px;padding:16px 16px 16px 54px;min-height:72px;
-    font-size:16.5px;font-weight:650;line-height:1.3;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.22);transition:transform .1s, box-shadow .1s, opacity .2s, filter .2s}
-  .ans:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
-  .ans:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
-  .ans .k{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.25);
-    display:grid;place-items:center;font-weight:900;font-size:16px}
-  .ans:nth-child(1){background:var(--a)} .ans:nth-child(2){background:var(--b)}
-  .ans:nth-child(3){background:var(--c)} .ans:nth-child(4){background:var(--d)}
-  .answers.tf .ans{text-align:center;padding-left:16px;font-size:20px}
+  .timer .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:19px;color:var(--ink)}
+  .timer.panic{animation:pulse .5s ease-in-out infinite alternate}
+  @keyframes pulse{to{transform:scale(1.12)}}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  @media (max-width:640px){.answers{grid-template-columns:1fr}}
+  .ans{cursor:pointer;border:none;font:inherit;color:#fff;text-align:left;border-radius:18px;padding:16px 16px 16px 56px;min-height:74px;
+    font-size:16.5px;font-weight:700;line-height:1.3;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.2);overflow:hidden;
+    transition:transform .12s, box-shadow .12s, opacity .25s, filter .25s;animation:ansin .4s backwards}
+  @keyframes ansin{from{opacity:0;transform:translateY(14px) scale(.96)}}
+  .ans:nth-child(2){animation-delay:.06s}.ans:nth-child(3){animation-delay:.12s}.ans:nth-child(4){animation-delay:.18s}
+  .ans:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.07)}
+  .ans:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+  .ans .k{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:900}
+  .ans:nth-child(1){background:var(--a)} .ans:nth-child(2){background:var(--b)} .ans:nth-child(3){background:var(--c)} .ans:nth-child(4){background:var(--d)}
+  .answers.tf .ans{text-align:center;padding-left:16px;font-size:21px;min-height:90px}
   .answers.tf .ans .k{display:none}
   .answers.tf .ans:nth-child(1){background:var(--d)} .answers.tf .ans:nth-child(2){background:var(--a)}
   .ans:disabled{cursor:default}
-  .ans.dim{opacity:.35;filter:grayscale(.6)}
-  .ans.right{outline:4px solid var(--ok);outline-offset:3px;opacity:1;filter:none}
+  .ans.dim{opacity:.3;filter:grayscale(.7)}
+  .ans.gone{opacity:0;transform:scale(.85);pointer-events:none;visibility:hidden;transition:all .35s}
+  .ans.right{outline:4px solid var(--ok);outline-offset:3px;opacity:1;filter:none;animation:bounce .5s}
+  @keyframes bounce{40%{transform:scale(1.05)}}
+  .ans.right::after{content:"✓";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:900}
   .ans.wrong{outline:4px solid var(--bad);outline-offset:3px;animation:shake .4s}
-  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-  .feedback{display:none;margin-top:16px;border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.45}
+  .ans.wrong::after{content:"✗";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:900}
+  @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s linear;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+
+  /* pistas */
+  .hints{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .hint{cursor:pointer;border:2px dashed #d8d0fb;background:#f7f5ff;color:#4b36b5;font:inherit;font-weight:800;font-size:14px;padding:8px 12px;border-radius:12px;display:flex;align-items:center;gap:6px;transition:all .15s}
+  .hint:hover:not(:disabled){background:#ece6ff;transform:translateY(-2px)}
+  .hint:disabled{opacity:.4;cursor:not-allowed}
+  .hint .n{background:#6d4aff;color:#fff;border-radius:99px;font-size:11.5px;padding:1px 7px}
+  .hints .note{font-size:12px;color:var(--muted);font-weight:600}
+  .clue{display:none;margin-top:12px;background:linear-gradient(135deg,#fff8db,#ffeec2);border:1px solid #ffe08a;color:#6b4e00;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.45}
+  .clue.on{display:block;animation:pop .35s}
+  .clue b{color:#8a5a00}
+
+  .feedback{display:none;margin-top:14px;border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.45}
   .feedback.on{display:block;animation:pop .3s}
-  .feedback.ok{background:#e7f9ee;color:#14532d}
-  .feedback.no{background:#fdecec;color:#7f1d1d}
+  .feedback.ok{background:#e7f9ee;color:#14532d} .feedback.no{background:#fdecec;color:#7f1d1d}
   .feedback b.big{font-size:18px;display:block;margin-bottom:2px}
-  .next{margin-top:14px;display:none;justify-content:flex-end}
+  .next{margin-top:12px;display:none;justify-content:flex-end}
   .next.on{display:flex}
-  .float{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:44px;font-weight:900;pointer-events:none;
-    text-shadow:0 4px 14px rgba(0,0,0,.4);animation:rise 1s ease forwards;z-index:30;white-space:nowrap}
-  @keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-120%) scale(1)}}
-  /* Results */
-  .big-score{font-size:clamp(48px,12vw,84px);font-weight:900;color:var(--gold);line-height:1;margin:8px 0}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
-  .stat{background:rgba(255,255,255,.1);border-radius:16px;padding:12px;text-align:center}
-  .stat b{display:block;font-size:26px}
-  .stat span{font-size:13px;color:#d9d4ff}
-  .medal{font-size:70px}
-  .review{background:#fff;color:var(--ink);border-radius:18px;padding:6px 16px;margin-top:14px;max-height:none}
-  .review details{border-bottom:1px solid #eee;padding:10px 0}
-  .review details:last-child{border-bottom:none}
+  .float{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%);font-size:46px;font-weight:900;pointer-events:none;text-shadow:0 4px 14px rgba(0,0,0,.45);animation:rise 1.1s ease forwards;z-index:30;white-space:nowrap}
+  @keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}100%{opacity:0;transform:translate(-50%,-130%) scale(1)}}
+  .banner{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:35;background:linear-gradient(90deg,#7b2ff7,#f72585);padding:14px 26px;border-radius:18px;font-weight:900;font-size:22px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:ban 1.8s ease forwards;white-space:nowrap}
+  @keyframes ban{0%{opacity:0;transform:translate(-50%,-30px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.05)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+
+  /* cuenta regresiva */
+  .count{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(10,6,30,.6);backdrop-filter:blur(4px)}
+  .count.on{display:grid}
+  .count span{font-size:140px;font-weight:900;color:var(--gold);text-shadow:0 10px 40px rgba(0,0,0,.5);animation:cnt .8s ease}
+  @keyframes cnt{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}
+
+  /* tarjetas */
+  .flip{perspective:1200px;cursor:pointer;margin:6px 0 14px;min-height:320px}
+  .flip-in{position:relative;width:100%;min-height:320px;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+  .flip.on .flip-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:26px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  .front{background:linear-gradient(135deg,#ffffff,#f1ecff);color:var(--ink)}
+  .back{background:linear-gradient(135deg,#1d1b4f,#3b1f7a);transform:rotateY(180deg);overflow:auto}
+  .face .ftop{font-size:12.5px;font-weight:800;letter-spacing:.5px;opacity:.6;margin-bottom:10px;text-transform:uppercase}
+  .front .fq{font-size:clamp(21px,4vw,28px);font-weight:850;line-height:1.3}
+  .face .tap{margin-top:16px;font-size:13px;opacity:.6;font-weight:700}
+  .back .fa{font-size:17px;line-height:1.55}
+  .back ul{margin:6px 0 0;padding-left:20px}
+  .back li{margin:3px 0}
+
+  /* resultados */
+  .medal{font-size:76px;animation:float 2.5s ease-in-out infinite}
+  .stars{font-size:38px;letter-spacing:6px;margin:4px 0}
+  .stars i{font-style:normal;display:inline-block;animation:starin .5s backwards}
+  .stars i:nth-child(2){animation-delay:.25s}.stars i:nth-child(3){animation-delay:.5s}
+  @keyframes starin{from{transform:scale(0) rotate(-90deg);opacity:0}}
+  .big-score{font-size:clamp(46px,11vw,80px);font-weight:900;color:var(--gold);line-height:1;margin:6px 0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+  .stat{background:var(--glass);border:1px solid var(--glass-b);border-radius:16px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:26px} .stat span{font-size:12.5px;color:#d9d4ff}
+  .tbar{margin:8px 0}
+  .tbar .tl{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:4px}
+  .tbar .tt{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .tbar .tt i{display:block;height:100%;border-radius:99px;width:0;transition:width 1s .2s}
+  .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .badge{border-radius:16px;padding:12px;text-align:center;background:var(--glass);border:1px solid var(--glass-b);opacity:.35;filter:grayscale(1)}
+  .badge.got{opacity:1;filter:none;background:linear-gradient(135deg,rgba(255,210,63,.25),rgba(247,37,133,.2));border-color:rgba(255,210,63,.6);animation:pop .5s}
+  .badge .bi{font-size:30px} .badge b{display:block;font-size:14px;margin-top:2px} .badge span{font-size:12px;color:#ddd8ff}
+  .review{background:#fff;color:var(--ink);border-radius:18px;padding:6px 16px}
+  .review details{border-bottom:1px solid #eee;padding:10px 0} .review details:last-child{border-bottom:none}
   .review summary{cursor:pointer;font-weight:700}
-  .review .ra{margin:8px 0 2px;font-size:14.5px}
-  .review .ra .y{color:#b91c1c} .review .ra .c{color:#15803d}
-  .topbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-  .icon-btn{cursor:pointer;border:none;background:rgba(255,255,255,.14);color:#fff;border-radius:12px;width:40px;height:40px;font-size:18px}
-  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .3s}
+  .review .ra{margin:8px 0 2px;font-size:14.5px} .review .y{color:#b91c1c} .review .c{color:#15803d}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
   .toast.on{opacity:1}
-  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
-  .foot{text-align:center;font-size:12.5px;color:#bdb6ec;margin-top:24px}
-  kbd{background:rgba(255,255,255,.18);border-radius:6px;padding:1px 6px;font-family:inherit;font-size:12px}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+  /* pantalla de carga */
+  #loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;
+    background:radial-gradient(circle at 50% 40%,#3b1f7a,#120b33 70%);transition:opacity .6s ease, visibility .6s}
+  #loader.hide{opacity:0;visibility:hidden}
+  .orbit{position:relative;width:150px;height:150px}
+  .orbit .globe{position:absolute;inset:0;display:grid;place-items:center;font-size:72px;animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .orbit .ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#ffd23f;border-right-color:#ff7eb3;animation:spin 1.1s linear infinite}
+  .orbit .sat{position:absolute;inset:-14px;animation:spin 3s linear infinite reverse}
+  .orbit .sat span{position:absolute;font-size:24px}
+  .orbit .sat span:nth-child(1){left:50%;top:0;transform:translate(-50%,-50%)}
+  .orbit .sat span:nth-child(2){right:0;top:50%;transform:translate(50%,-50%)}
+  .orbit .sat span:nth-child(3){left:50%;bottom:0;transform:translate(-50%,50%)}
+  .orbit .sat span:nth-child(4){left:0;top:50%;transform:translate(-50%,-50%)}
+  .ld-title{font-size:clamp(22px,5vw,32px);font-weight:900;letter-spacing:-.5px}
+  .ld-bar{width:min(320px,80vw);height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .ld-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff7eb3,#7afcff);transition:width .25s}
+  .ld-step{font-size:14px;color:#cfc8ff;font-weight:700;min-height:20px}
+  .ld-tip{max-width:420px;font-size:14px;color:#ddd8ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;line-height:1.45;animation:pop .4s}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="orbit"><div class="ring"></div><div class="globe">🌎</div><div class="sat"><span>🤝</span><span>📚</span><span>💡</span><span>🧠</span></div></div>
+  <div class="ld-title">Sociología e Interculturalidad</div>
+  <div class="ld-bar"><i id="ld-bar"></i></div>
+  <div class="ld-step" id="ld-step">Preparando el juego…</div>
+  <div class="ld-tip" id="ld-tip"></div>
+</div>
+<div class="blobs"><i></i><i></i><i></i></div>
+<div class="floaters" id="floaters"></div>
 <canvas id="confetti"></canvas>
-<div class="wrap">
+<div class="count" id="count"><span id="count-n">3</span></div>
 
-  <!-- INICIO -->
+<div class="wrap">
+  <!-- ========== INICIO ========== -->
   <section class="screen on" id="s-home">
-    <div class="topbar"><span class="spacer"></span><button class="icon-btn" id="snd" title="Sonido">🔊</button></div>
-    <div class="logo">🌎</div>
-    <span class="tag">CURSO · SOCIOLOGÍA E INTERCULTURALIDAD</span>
-    <h1>¿Cuánto sabes de Sociología<br>e Interculturalidad?</h1>
-    <p class="sub"><span id="qcount">—</span> preguntas sobre cultura, identidad, interculturalidad, investigación sociológica, estratificación y más. Responde rápido para ganar más puntos y encadena rachas 🔥</p>
+    <div class="row"><span class="tag">CURSO · SOCIOLOGÍA E INTERCULTURALIDAD</span><span class="spacer"></span><button class="icon-btn" id="snd" title="Sonido">🔊</button></div>
+    <div class="hero">
+      <div class="logo">🌎</div>
+      <div><h1>¿Cuánto sabes de <span class="grad">Sociología e Interculturalidad</span>?</h1></div>
+    </div>
+    <p class="sub"><b id="qcount">—</b> preguntas · usa <b>pistas</b> 💡 si te trabas · responde rápido para sumar más · encadena rachas 🔥 y desbloquea logros 🏅</p>
+
     <div class="panel">
-      <label class="small" for="name">Tu nombre</label>
-      <input type="text" id="name" maxlength="24" placeholder="Escribe tu nombre…" autocomplete="off">
+      <span class="lbl">1 · ¿Quién juega?</span>
+      <div class="row" style="align-items:flex-start">
+        <input type="text" id="name" maxlength="24" placeholder="Escribe tu nombre…" autocomplete="off">
+        <div class="avatars" id="avatars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="margin-bottom:8px"><span class="lbl" style="margin:0">2 · Elige los temas</span><span class="spacer"></span>
+        <button class="chipt" id="all-topics" style="font-size:12px;padding:5px 10px">Todos</button></div>
+      <div class="chips" id="topics"></div>
+    </div>
+
+    <div class="panel">
+      <span class="lbl">3 · Elige cómo jugar</span>
       <div class="modes">
-        <button class="mode m1" data-mode="rapida"><div class="ic">⚡</div><b>Partida rápida</b><span>20 preguntas al azar · 20 s cada una</span></button>
-        <button class="mode m2" data-mode="vidas"><div class="ic">❤️</div><b>Supervivencia</b><span>3 vidas · ¿hasta dónde llegas?</span></button>
-        <button class="mode m3" data-mode="maraton"><div class="ic">🏃</div><b>Maratón</b><span>Todas las preguntas · sin descanso</span></button>
-        <button class="mode m4" data-mode="estudio"><div class="ic">📚</div><b>Modo estudio</b><span>Sin tiempo · ves la explicación</span></button>
+        <button class="mode m1" data-mode="rapida"><div class="ic">⚡</div><b>Partida rápida</b><span>15 preguntas · 20 s · 3 pistas de cada tipo</span></button>
+        <button class="mode m2" data-mode="vidas"><div class="ic">❤️</div><b>Supervivencia</b><span>3 vidas · gana vida extra cada 10 aciertos</span></button>
+        <button class="mode m3" data-mode="maraton"><div class="ic">🏃</div><b>Maratón</b><span>Todas las preguntas de los temas elegidos</span></button>
+        <button class="mode m4" data-mode="estudio"><div class="ic">📚</div><b>Modo estudio</b><span>Sin tiempo · pistas ilimitadas</span></button>
+        <button class="mode m5" data-mode="tarjetas"><div class="ic">🃏</div><b>Tarjetas</b><span>Las 30 preguntas del curso · voltea y memoriza</span></button>
       </div>
       <div class="best" id="best"></div>
     </div>
-    <div class="foot">Atajos: <kbd>1</kbd>–<kbd>4</kbd> para responder · <kbd>Enter</kbd> para continuar</div>
+    <div class="foot">Atajos: <kbd>1</kbd>–<kbd>4</kbd> responder · <kbd>H</kbd> pista · <kbd>Enter</kbd> continuar · en tarjetas <kbd>Espacio</kbd> voltear</div>
   </section>
 
-  <!-- JUEGO -->
+  <!-- ========== JUEGO ========== -->
   <section class="screen" id="s-game">
     <div class="hud">
       <button class="icon-btn" id="quit" title="Salir">✕</button>
-      <span class="chip" id="h-prog">1/20</span>
-      <span class="chip lives" id="h-lives"></span>
+      <span class="chip player" id="h-player"></span>
+      <span class="chip" id="h-prog">1/15</span>
+      <span class="chip" id="h-lives"></span>
       <span class="spacer"></span>
-      <span class="chip streak" id="h-streak" style="display:none"></span>
+      <span class="chip level" id="h-level">Nivel 1</span>
       <span class="chip score" id="h-score">0 pts</span>
     </div>
     <div class="bar"><i id="h-bar"></i></div>
-    <div class="qcard">
+    <div class="combo" id="combo"><span id="combo-t">Racha</span><div class="meter"><i id="combo-m"></i></div><span id="combo-x">x1.0</span></div>
+    <div class="qcard" id="qcard">
       <div class="qmeta">
         <span class="topic" id="q-topic">Tema</span>
         <div class="timer" id="timer">
-          <svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="#eee" stroke-width="6"/>
-          <circle id="t-ring" cx="27" cy="27" r="23" fill="none" stroke="#6d4aff" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg>
+          <svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="none" stroke="#eee" stroke-width="6"/>
+          <circle id="t-ring" cx="29" cy="29" r="25" fill="none" stroke="#6d4aff" stroke-width="6" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg>
           <div class="num" id="t-num">20</div>
         </div>
       </div>
       <div class="qtext" id="q-text"></div>
       <div class="answers" id="answers"></div>
+      <div class="hints" id="hints">
+        <button class="hint" id="hint-clue" title="Muestra una pista (H)">💡 Pista <span class="n" id="n-clue">3</span></button>
+        <button class="hint" id="hint-5050" title="Elimina dos respuestas incorrectas">✂️ 50/50 <span class="n" id="n-5050">3</span></button>
+        <button class="hint" id="hint-time" title="Suma 10 segundos">⏱️ +10 s <span class="n" id="n-time">3</span></button>
+        <span class="note" id="hint-note">Usar ayuda reduce los puntos de la pregunta a la mitad</span>
+      </div>
+      <div class="clue" id="clue"></div>
       <div class="feedback" id="feedback"></div>
       <div class="next" id="next"><button class="btn gold" id="next-btn">Siguiente ➜</button></div>
     </div>
   </section>
 
-  <!-- RESULTADOS -->
+  <!-- ========== TARJETAS ========== -->
+  <section class="screen" id="s-cards">
+    <div class="hud">
+      <button class="icon-btn" id="cards-quit" title="Salir">✕</button>
+      <span class="chip" id="c-prog">1/30</span>
+      <span class="spacer"></span>
+      <span class="chip" style="background:#22c55e" id="c-know">✔ 0</span>
+      <span class="chip" style="background:#ef4444" id="c-rev">↻ 0</span>
+    </div>
+    <div class="bar"><i id="c-bar"></i></div>
+    <div class="flip" id="flip">
+      <div class="flip-in">
+        <div class="face front"><div class="ftop" id="c-num">Pregunta 1</div><div class="fq" id="c-q"></div><div class="tap">👆 Toca la tarjeta para ver la respuesta</div></div>
+        <div class="face back"><div class="ftop">Respuesta</div><div class="fa" id="c-a"></div></div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost" id="c-prev">◀ Anterior</button>
+      <button class="btn" id="c-again" style="background:#ffd6d6">↻ Repasar luego</button>
+      <button class="btn" id="c-ok" style="background:#c9f7d8">✔ Me la sé</button>
+      <button class="btn ghost" id="c-next">Siguiente ▶</button>
+    </div>
+    <div class="foot" id="c-foot"></div>
+  </section>
+
+  <!-- ========== RESULTADOS ========== -->
   <section class="screen" id="s-end">
     <div style="text-align:center">
       <div class="medal" id="r-medal">🏆</div>
-      <h1 id="r-title">¡Bien hecho!</h1>
+      <div class="stars" id="r-stars"></div>
+      <h1 id="r-title" style="font-size:clamp(26px,5vw,40px)">¡Bien hecho!</h1>
       <div class="big-score" id="r-score">0</div>
-      <div class="sub" id="r-sub"></div>
+      <div class="sub" id="r-sub" style="margin-top:0"></div>
     </div>
     <div class="stats">
       <div class="stat"><b id="r-ok">0</b><span>Correctas</span></div>
       <div class="stat"><b id="r-bad">0</b><span>Incorrectas</span></div>
       <div class="stat"><b id="r-acc">0%</b><span>Precisión</span></div>
       <div class="stat"><b id="r-streak">0</b><span>Mejor racha</span></div>
+      <div class="stat"><b id="r-hints">0</b><span>Pistas usadas</span></div>
     </div>
-    <div class="row" style="justify-content:center">
+    <div class="row" style="justify-content:center;margin-bottom:14px">
       <button class="btn gold" id="again">🔁 Jugar otra vez</button>
-      <button class="btn" id="retry-wrong">🎯 Repasar mis errores</button>
+      <button class="btn" id="retry-wrong">🎯 Repasar errores</button>
       <button class="btn ghost" id="share">📤 Compartir</button>
       <button class="btn ghost" id="home">🏠 Inicio</button>
     </div>
+    <div class="panel"><h2>📊 Cómo te fue por tema</h2><div id="r-topics"></div></div>
+    <div class="panel"><h2>🏅 Logros</h2><div class="badges" id="r-badges"></div></div>
     <div class="review" id="review"></div>
   </section>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ================== BANCO DE PREGUNTAS ================== */
-// Cada pregunta: {t: tema, q: enunciado, a: respuesta correcta, w: [incorrectas], e: explicación}
-// Verdadero/Falso: {t, q, tf: true|false, e}
+/* ================== DATOS ================== */
 const DEF = {
   "Cultura": "Conjunto de costumbres, creencias, valores y tradiciones de una sociedad.",
   "Identidad cultural": "Sentido de pertenencia a una cultura, sus costumbres y tradiciones, que definen a un grupo y se transmiten de generación en generación.",
@@ -216,7 +380,14 @@ const DEF = {
   "Estratificación social": "División de la sociedad en grupos según su nivel jerárquico, es decir, económico o social.",
   "Movilidad social": "Cambio de una persona o grupo de una posición social a otra, ya sea superior o inferior."
 };
-// Grupos de conceptos parecidos para elegir distractores difíciles
+// Palabra clave de cada definición (para las pistas)
+const KEY = {
+  "Cultura":"creencias y valores", "Identidad cultural":"generación en generación", "Interculturalidad":"intercambio y respeto",
+  "Sociología":"es una ciencia", "Socialización":"aprendemos normas", "Interacción social":"acciones y reacciones",
+  "Raza":"características físicas", "Etnia":"historia y lengua", "Pluriculturalidad":"una misma sociedad",
+  "Multiculturalidad":"espacio geográfico", "Entorno pluricultural":"cosmovisiones", "Entorno multilingüe":"idiomas o lenguas",
+  "Entorno multiétnico":"etnias", "Estratificación social":"nivel jerárquico", "Movilidad social":"cambio de posición"
+};
 const SIMILAR = [
   ["Cultura","Identidad cultural","Interculturalidad","Socialización","Etnia"],
   ["Pluriculturalidad","Multiculturalidad","Entorno pluricultural","Entorno multiétnico","Entorno multilingüe","Interculturalidad"],
@@ -224,299 +395,492 @@ const SIMILAR = [
   ["Socialización","Interacción social","Sociología","Cultura"],
   ["Estratificación social","Movilidad social","Sociología","Interacción social"]
 ];
+// Temas: color, icono y pista general (mnemotecnia)
+const TOPICS = {
+  "Conceptos":               {c:"#6d4aff", i:"🧠", h:"Raza = rasgos del <b>cuerpo</b>; etnia = <b>cultura</b>. Pluri/multi = varias culturas; multi<b>lingüe</b> = varias lenguas; multi<b>étnico</b> = varias etnias."},
+  "Interculturalidad":       {c:"#d6336c", i:"🤝", h:"Principios: recuerda <b>«3R + D + S»</b> → Reconocimiento, Respeto, Relaciones equitativas, Diálogo, Superación de prejuicios. Importancia: <b>Fomenta, Promueve, Fortalece, Mejora</b>."},
+  "Interculturalidad peruana":{c:"#c2410c", i:"🇵🇪", h:"5 aspectos: <b>R-C-S-L-E</b> → Reconocimiento, Ciudadanía, Servicios pertinentes, Lucha contra la discriminación, Enfoque educativo."},
+  "Ucayali":                 {c:"#0f766e", i:"🌳", h:"Dos ideas: la cultura <b>conserva</b> (tradiciones, costumbres, lenguas indígenas) y la interculturalidad permite <b>convivir con respeto</b>."},
+  "Sociología":              {c:"#1767c2", i:"🏛️", h:"Importancia: <b>Comprender, Analizar, Criticar, Aplicar</b>. Fundamentos (4 pilares): <b>Conceptos, Teorías, Métodos, Imaginación</b> sociológica."},
+  "Investigación":           {c:"#7c3aed", i:"🔎", h:"Cuanti → <b>cantidad</b> (números, estadísticas). Cuali → <b>cualidades</b> (opiniones, experiencias, comportamientos)."},
+  "Proceso de investigación":{c:"#0369a1", i:"🧪", h:"7 pasos: <b>D-R-F-S-R-I-E</b> → Definir, Revisar, Formular, Seleccionar diseño, Recopilar, Interpretar, Elaborar informe."},
+  "Método científico":       {c:"#15803d", i:"🔬", h:"8 pasos: <b>T-D-I-F-E-R-A-I</b> → Tema, Definir, Investigar fuentes, Formular, Elegir método, Recopilar, Analizar, Informar."},
+  "Tipos de datos":          {c:"#b45309", i:"📊", h:"Son 4: 2 por su <b>origen</b> (primarios / secundarios) y 2 por su <b>naturaleza</b> (cualitativos / cuantitativos)."},
+  "Estratificación":         {c:"#be123c", i:"🪜", h:"<b>Factores</b> (lo que influye): económicos, no económicos, poder, prestigio. <b>Sistemas</b> (cómo se organiza): esclavitud, castas, estamentos, clases."}
+};
 
 const Q = [];
-// --- Generadas a partir de definiciones (concepto -> definición y definición -> concepto)
-function pickDistractors(name, n){
-  const pool = new Set();
+function pickDistractors(name,n){
+  const pool=new Set();
   SIMILAR.filter(g=>g.includes(name)).forEach(g=>g.forEach(x=>x!==name&&pool.add(x)));
-  let arr = shuffle([...pool]);
-  const rest = shuffle(Object.keys(DEF).filter(k=>k!==name && !pool.has(k)));
-  return arr.concat(rest).slice(0,n);
+  const rest=shuffle(Object.keys(DEF).filter(k=>k!==name&&!pool.has(k)));
+  return shuffle([...pool]).concat(rest).slice(0,n);
 }
 for (const [k,v] of Object.entries(DEF)){
-  Q.push({t:"Definiciones", q:`¿Qué se entiende por «${k.toLowerCase()}»?`, a:v, w:pickDistractors(k,3).map(x=>DEF[x]), e:`${k}: ${v}`});
-  Q.push({t:"¿Qué concepto es?", q:`«${v}» ¿A qué concepto corresponde esta definición?`, a:k, w:pickDistractors(k,3), e:`Es la definición de ${k.toLowerCase()}.`});
+  const words=k.split(' ').length;
+  Q.push({t:"Conceptos", q:`¿Qué se entiende por «${k.toLowerCase()}»?`, a:v, w:pickDistractors(k,3).map(x=>DEF[x]),
+    h:`La definición correcta menciona <b>«${KEY[k]}»</b>.`, e:`${k}: ${v}`});
+  Q.push({t:"Conceptos", q:`«${v}» ¿A qué concepto corresponde?`, a:k, w:pickDistractors(k,3),
+    h:`Empieza con <b>«${k[0]}»</b>, tiene <b>${words} palabra${words>1?'s':''}</b> y ${k.replace(/ /g,'').length} letras.`, e:`Es la definición de ${k.toLowerCase()}.`});
 }
 
-// --- Preguntas hechas a mano
 const H = [
- // Interculturalidad: principios
- {t:"Interculturalidad", q:"¿Cuál de estos es un principio o característica de la interculturalidad?", a:"Reconocimiento de la diversidad", w:["Asimilación de las minorías","Superioridad cultural","Aislamiento de los pueblos"], e:"Principios: reconocimiento de la diversidad, respeto mutuo, relaciones equitativas, diálogo y enriquecimiento mutuo, superación de prejuicios."},
- {t:"Interculturalidad", q:"¿Cuál NO es un principio de la interculturalidad?", a:"Homogeneización cultural", w:["Respeto mutuo","Relaciones equitativas","Superación de prejuicios"], e:"La interculturalidad busca reconocer la diversidad, no volver a todos iguales."},
- {t:"Interculturalidad", q:"¿Cuántos principios y características de la interculturalidad se estudiaron en el curso?", a:"5", w:["3","4","7"], e:"Son 5: reconocimiento de la diversidad, respeto mutuo, relaciones equitativas, diálogo y enriquecimiento mutuo, y superación de prejuicios."},
- {t:"Interculturalidad", q:"Completa el principio: «Diálogo y ______ mutuo».", a:"enriquecimiento", w:["reconocimiento","respeto","beneficio"], e:"El principio es «Diálogo y enriquecimiento mutuo»."},
- {t:"Interculturalidad", q:"«Que las culturas se relacionen en igualdad de condiciones» corresponde al principio de…", a:"Relaciones equitativas", w:["Reconocimiento de la diversidad","Superación de prejuicios","Ciudadanía intercultural"], e:"Relaciones equitativas: vínculos en condiciones de igualdad entre culturas."},
- {t:"Interculturalidad", q:"Dejar de juzgar a otros por estereotipos se relaciona con el principio de…", a:"Superación de prejuicios", w:["Respeto mutuo","Relaciones equitativas","Enfoque educativo"], e:"Superación de prejuicios es uno de los 5 principios de la interculturalidad."},
- {t:"Interculturalidad", q:"¿Cuál grupo contiene SOLO principios de la interculturalidad?", a:"Respeto mutuo · Relaciones equitativas · Superación de prejuicios", w:["Respeto mutuo · Castas · Diálogo","Servicios pertinentes · Prestigio · Poder","Datos primarios · Respeto mutuo · Clases sociales"], e:"Castas, prestigio, poder o datos primarios pertenecen a otros temas."},
- // Importancia interculturalidad
- {t:"Interculturalidad", q:"¿Por qué es importante la interculturalidad? Elige la razón correcta.", a:"Fomenta la convivencia pacífica", w:["Elimina las lenguas originarias","Impone una cultura dominante","Separa a las comunidades"], e:"Es importante porque fomenta la convivencia pacífica, promueve la educación intercultural, fortalece a las comunidades y mejora a las personas."},
- {t:"Interculturalidad", q:"¿Cuál NO es una razón de la importancia de la interculturalidad?", a:"Reduce la diversidad de culturas", w:["Promueve la educación intercultural","Fortalece a las comunidades","Mejora a las personas"], e:"La interculturalidad valora la diversidad, no la reduce."},
- {t:"Interculturalidad", q:"¿Cuántas razones de la importancia de la interculturalidad se mencionan en el curso?", a:"4", w:["2","5","6"], e:"Son 4: convivencia pacífica, educación intercultural, fortalece a las comunidades y mejora a las personas."},
- // Interculturalidad peruana
- {t:"Interculturalidad peruana", q:"¿Cuál es un aspecto clave de la interculturalidad peruana?", a:"Ciudadanía intercultural", w:["Estratificación por castas","Imaginación sociológica","Datos secundarios"], e:"Aspectos clave: reconocimiento de la diversidad, ciudadanía intercultural, servicios pertinentes, lucha contra la discriminación y enfoque educativo."},
- {t:"Interculturalidad peruana", q:"¿Cuál NO es un aspecto clave de la interculturalidad peruana?", a:"Movilidad social", w:["Servicios pertinentes","Lucha contra la discriminación","Enfoque educativo"], e:"La movilidad social es un tema de estratificación, no un aspecto de la interculturalidad peruana."},
- {t:"Interculturalidad peruana", q:"Que el Estado brinde salud y educación adaptadas a la lengua y cultura de cada pueblo se relaciona con…", a:"Servicios pertinentes", w:["Relaciones equitativas","Datos cualitativos","Prestigio"], e:"Servicios pertinentes es un aspecto clave de la interculturalidad peruana."},
- {t:"Interculturalidad peruana", q:"¿Cuántos aspectos clave de la interculturalidad peruana se estudiaron?", a:"5", w:["3","4","8"], e:"Son 5: reconocimiento de la diversidad, ciudadanía intercultural, servicios pertinentes, lucha contra la discriminación y enfoque educativo."},
- {t:"Interculturalidad peruana", q:"¿Qué aspecto aparece TANTO en los principios de la interculturalidad como en los aspectos clave de la interculturalidad peruana?", a:"Reconocimiento de la diversidad", w:["Servicios pertinentes","Respeto mutuo","Enfoque educativo"], e:"«Reconocimiento de la diversidad» aparece en ambas listas."},
- // Ucayali
- {t:"Ucayali", q:"¿Por qué es importante la cultura en Ucayali?", a:"Porque conserva las tradiciones, costumbres y lenguas de sus pueblos indígenas", w:["Porque elimina las diferencias entre pueblos","Porque solo se habla castellano","Porque divide a la sociedad en clases"], e:"La cultura en Ucayali conserva las tradiciones, costumbres y lenguas de sus pueblos indígenas."},
- {t:"Ucayali", q:"¿Cuál es la importancia de la interculturalidad en Ucayali?", a:"Permite la convivencia respetuosa entre los diferentes pueblos y culturas de la región", w:["Permite que una sola cultura domine la región","Permite medir la sociedad con estadísticas","Permite clasificar a las personas por rasgos físicos"], e:"La interculturalidad en Ucayali permite la convivencia respetuosa entre sus pueblos y culturas."},
- {t:"Ucayali", q:"Según el curso, la cultura de Ucayali conserva principalmente…", a:"Tradiciones, costumbres y lenguas de sus pueblos indígenas", w:["Solo sus edificios coloniales","Únicamente su economía","Los sistemas de castas"], e:"Conserva tradiciones, costumbres y lenguas de sus pueblos indígenas."},
- // Sociología
- {t:"Sociología", q:"¿Cuál es un motivo de la importancia de la sociología?", a:"Comprensión de la sociedad", w:["Clasificación de razas","Imposición de normas","Eliminación de culturas"], e:"Importancia: comprensión de la sociedad, análisis de fenómenos sociales, visión crítica y reflexiva, aplicación en diversas áreas."},
- {t:"Sociología", q:"¿Cuál NO forma parte de la importancia de la sociología?", a:"Predicción exacta del futuro", w:["Análisis de fenómenos sociales","Visión crítica y reflexiva","Aplicación en diversas áreas"], e:"La sociología no predice exactamente el futuro."},
- {t:"Sociología", q:"¿Cuántos pilares tienen los fundamentos de la sociología?", a:"4", w:["3","5","7"], e:"Son 4 pilares: conceptos clave, teorías sociológicas, métodos de investigación e imaginación sociológica."},
- {t:"Sociología", q:"¿Cuál de estos es un pilar de los fundamentos de la sociología?", a:"Imaginación sociológica", w:["Relaciones equitativas","Servicios pertinentes","Movilidad social"], e:"Los 4 pilares: conceptos clave, teorías sociológicas, métodos de investigación e imaginación sociológica."},
- {t:"Sociología", q:"¿Cuál NO es un fundamento (pilar) de la sociología?", a:"Lucha contra la discriminación", w:["Conceptos clave","Teorías sociológicas","Métodos de investigación"], e:"«Lucha contra la discriminación» es un aspecto de la interculturalidad peruana."},
- {t:"Sociología", q:"Los fundamentos de la sociología son cuatro pilares que…", a:"Se complementan entre sí", w:["Se contradicen entre sí","Son independientes y opcionales","Solo se usan en economía"], e:"Los cuatro pilares se complementan entre sí."},
- // Investigación
- {t:"Investigación", q:"¿Por qué es importante la investigación en sociología?", a:"Ayuda a entender la sociedad, identificar sus problemas y buscar soluciones", w:["Sirve para imponer una cultura","Solo sirve para hacer encuestas","Permite ignorar los problemas sociales"], e:"Nos ayuda a entender la sociedad, identificar sus problemas y buscar soluciones para mejorar la vida de las personas."},
- {t:"Investigación", q:"¿Qué tipo de investigación estudia una situación mediante números y estadísticas?", a:"Investigación cuantitativa", w:["Investigación cualitativa","Investigación etnográfica","Imaginación sociológica"], e:"La cuantitativa usa números y estadísticas para obtener resultados medibles."},
- {t:"Investigación", q:"¿Qué tipo de investigación permite conocer opiniones, experiencias y comportamientos de las personas?", a:"Investigación cualitativa", w:["Investigación cuantitativa","Investigación estadística","Estratificación social"], e:"La cualitativa permite conocer opiniones, experiencias y comportamientos para conocer mejor la realidad social."},
- {t:"Investigación", q:"La investigación cuantitativa es importante porque permite…", a:"Obtener resultados medibles y tomar mejores decisiones", w:["Conocer emociones sin medirlas","Evitar el uso de datos","Clasificar culturas por su prestigio"], e:"Usa números y estadísticas para obtener resultados medibles y tomar mejores decisiones."},
- {t:"Investigación", q:"Una entrevista a profundidad sobre las experiencias de migrantes es un ejemplo de investigación…", a:"Cualitativa", w:["Cuantitativa","Estratificada","Multilingüe"], e:"Conocer experiencias y opiniones es propio de la investigación cualitativa."},
- {t:"Investigación", q:"Una encuesta que calcula el porcentaje de hogares con internet es un ejemplo de investigación…", a:"Cuantitativa", w:["Cualitativa","Intercultural","Pluricultural"], e:"Porcentajes y estadísticas = investigación cuantitativa."},
- // Proceso de investigación sociológica (7 pasos)
- {t:"Proceso de investigación", q:"¿Cuántos pasos tiene el proceso de investigación sociológica?", a:"7", w:["5","6","8"], e:"7 pasos: definir el problema, revisar la literatura, formular hipótesis, seleccionar el diseño, recopilar datos, interpretar resultados y elaborar el informe."},
- {t:"Proceso de investigación", q:"¿Cuál es el PRIMER paso del proceso de investigación sociológica?", a:"Definir el problema", w:["Revisar la literatura","Formular hipótesis","Recopilar los datos"], e:"Se empieza definiendo el problema."},
- {t:"Proceso de investigación", q:"¿Cuál es el ÚLTIMO paso del proceso de investigación sociológica?", a:"Elaborar el informe", w:["Interpretar los resultados","Recopilar los datos","Formular hipótesis"], e:"El proceso termina con la elaboración del informe."},
- {t:"Proceso de investigación", q:"En el proceso de investigación sociológica, ¿qué paso va después de «Revisar la literatura»?", a:"Formular hipótesis", w:["Definir el problema","Recopilar los datos","Elaborar el informe"], e:"Orden: definir problema → revisar literatura → formular hipótesis → …"},
- {t:"Proceso de investigación", q:"En el proceso de investigación sociológica, ¿qué paso va después de «Formular hipótesis»?", a:"Seleccionar el diseño de investigación", w:["Recopilar los datos","Revisar la literatura","Interpretar los resultados"], e:"… formular hipótesis → seleccionar el diseño de investigación → recopilar los datos …"},
- {t:"Proceso de investigación", q:"En el proceso de investigación sociológica, ¿qué paso va ANTES de «Interpretar los resultados»?", a:"Recopilar los datos", w:["Elaborar el informe","Formular hipótesis","Definir el problema"], e:"… recopilar los datos → interpretar los resultados → elaborar el informe."},
- {t:"Proceso de investigación", q:"¿Cuál es el 2.º paso del proceso de investigación sociológica?", a:"Revisar la literatura", w:["Formular hipótesis","Seleccionar el diseño de investigación","Definir el problema"], e:"1. Definir el problema, 2. Revisar la literatura."},
- {t:"Proceso de investigación", q:"¿Cuál NO es uno de los 7 pasos del proceso de investigación sociológica?", a:"Publicar en redes sociales", w:["Revisar la literatura","Interpretar los resultados","Seleccionar el diseño de investigación"], e:"Los 7 pasos no incluyen publicar en redes sociales."},
- {t:"Proceso de investigación", q:"¿Cuál es el orden correcto de estos pasos del proceso de investigación sociológica?", a:"Definir el problema → Formular hipótesis → Recopilar datos → Elaborar el informe", w:["Formular hipótesis → Definir el problema → Elaborar el informe → Recopilar datos","Recopilar datos → Definir el problema → Formular hipótesis → Elaborar el informe","Elaborar el informe → Recopilar datos → Formular hipótesis → Definir el problema"], e:"Definir el problema, revisar literatura, formular hipótesis, seleccionar diseño, recopilar datos, interpretar resultados, elaborar el informe."},
- // Método científico (8 pasos)
- {t:"Método científico", q:"¿Cuántos pasos del método científico se mencionan en el curso?", a:"8", w:["6","7","10"], e:"8 pasos: seleccionar un tema, definir el problema, investigar fuentes existentes, formular hipótesis, elegir método y diseñar estudio, recopilar datos, analizar resultados, informar hallazgos."},
- {t:"Método científico", q:"¿Cuál es el PRIMER paso del método científico según el curso?", a:"Seleccionar un tema", w:["Definir el problema","Formular hipótesis","Investigar fuentes existentes"], e:"El método científico empieza seleccionando un tema."},
- {t:"Método científico", q:"¿Cuál es el ÚLTIMO paso del método científico?", a:"Informar los hallazgos", w:["Analizar los resultados","Recopilar datos","Elaborar el informe"], e:"Termina con informar los hallazgos."},
- {t:"Método científico", q:"En el método científico, ¿qué paso va después de «Definir el problema»?", a:"Investigar fuentes existentes", w:["Seleccionar un tema","Formular hipótesis","Recopilar datos"], e:"Seleccionar tema → definir problema → investigar fuentes existentes → formular hipótesis …"},
- {t:"Método científico", q:"En el método científico, ¿qué paso va después de «Formular hipótesis»?", a:"Elegir un método de investigación y diseñar un estudio", w:["Analizar los resultados","Investigar fuentes existentes","Informar los hallazgos"], e:"… formular hipótesis → elegir un método y diseñar un estudio → recopilar datos …"},
- {t:"Método científico", q:"En el método científico, ¿qué paso va entre «Recopilar datos» e «Informar los hallazgos»?", a:"Analizar los resultados", w:["Formular hipótesis","Definir el problema","Seleccionar un tema"], e:"Recopilar datos → analizar los resultados → informar los hallazgos."},
- {t:"Método científico", q:"¿Qué paso tiene el método científico pero NO el proceso de investigación sociológica (7 pasos)?", a:"Seleccionar un tema", w:["Definir el problema","Formular hipótesis","Recopilar datos"], e:"El método científico arranca con «Seleccionar un tema»; el proceso sociológico arranca con «Definir el problema»."},
- {t:"Método científico", q:"¿Qué paso aparece en AMBOS: el método científico y el proceso de investigación sociológica?", a:"Formular hipótesis", w:["Seleccionar un tema","Informar los hallazgos","Revisar la literatura"], e:"Ambos incluyen definir el problema, formular hipótesis y recopilar datos."},
- // Tipos de datos
- {t:"Tipos de datos", q:"¿Cuántos tipos de datos presenta la investigación sociológica según el curso?", a:"4", w:["2","3","5"], e:"Datos primarios, secundarios, cualitativos y cuantitativos."},
- {t:"Tipos de datos", q:"¿Cuál de estos es un tipo de dato de la investigación sociológica?", a:"Datos secundarios", w:["Datos culturales","Datos étnicos","Datos jerárquicos"], e:"Tipos: primarios, secundarios, cualitativos y cuantitativos."},
- {t:"Tipos de datos", q:"Los datos que el investigador recoge directamente (encuestas, entrevistas propias) son…", a:"Datos primarios", w:["Datos secundarios","Datos jerárquicos","Datos multiculturales"], e:"Primarios: recogidos de primera mano por el investigador."},
- {t:"Tipos de datos", q:"Usar estadísticas del censo hecho por otra institución es trabajar con…", a:"Datos secundarios", w:["Datos primarios","Datos cualitativos","Datos culturales"], e:"Secundarios: datos ya recopilados por otros."},
- {t:"Tipos de datos", q:"¿Cuál NO es un tipo de dato de la investigación sociológica?", a:"Datos interculturales", w:["Datos primarios","Datos cualitativos","Datos cuantitativos"], e:"Los 4 tipos: primarios, secundarios, cualitativos y cuantitativos."},
- // Estratificación
- {t:"Estratificación", q:"¿Cuál es un factor que influye en la estratificación social?", a:"Prestigio", w:["Diálogo","Socialización","Hipótesis"], e:"Factores: económicos, no económicos, poder y prestigio."},
- {t:"Estratificación", q:"¿Cuál NO es un factor que influye en la estratificación social?", a:"Interculturalidad", w:["Poder","Prestigio","Factores económicos"], e:"Factores: económicos, no económicos, poder y prestigio."},
- {t:"Estratificación", q:"¿Cuáles son los factores que influyen en la estratificación social?", a:"Económicos, no económicos, poder y prestigio", w:["Raza, etnia, lengua y religión","Esclavitud, castas, estamentos y clases","Primarios, secundarios, cualitativos y cuantitativos"], e:"Económicos, no económicos, poder y prestigio."},
- {t:"Estratificación", q:"¿Cuántos sistemas de estratificación social hay según el curso?", a:"4", w:["2","3","5"], e:"Esclavitud, castas, estamentos y clases sociales."},
- {t:"Estratificación", q:"¿Cuáles son los 4 sistemas de estratificación social?", a:"Esclavitud, castas, estamentos y clases sociales", w:["Económicos, no económicos, poder y prestigio","Raza, etnia, cultura e identidad","Primarios, secundarios, cualitativos y cuantitativos"], e:"Esclavitud, castas, estamentos y clases sociales."},
- {t:"Estratificación", q:"¿Cuál de estos es un sistema de estratificación social?", a:"Estamentos", w:["Prestigio","Etnias","Hipótesis"], e:"Sistemas: esclavitud, castas, estamentos y clases sociales. (Prestigio es un factor, no un sistema.)"},
- {t:"Estratificación", q:"¿Cuál NO es un sistema de estratificación social?", a:"Poder", w:["Esclavitud","Castas","Clases sociales"], e:"El poder es un FACTOR de estratificación, no un sistema."},
- {t:"Estratificación", q:"«Poder» y «prestigio» son, en estratificación social…", a:"Factores que influyen en la estratificación", w:["Sistemas de estratificación","Tipos de movilidad social","Tipos de datos"], e:"Son factores; los sistemas son esclavitud, castas, estamentos y clases."},
- {t:"Estratificación", q:"Una persona que pasa de una posición social a otra superior o inferior experimenta…", a:"Movilidad social", w:["Estratificación social","Socialización","Interacción social"], e:"Movilidad social: cambio de una posición social a otra, superior o inferior."},
- {t:"Estratificación", q:"La estratificación social divide a la sociedad en grupos según su nivel…", a:"Jerárquico (económico o social)", w:["Lingüístico","Geográfico","Religioso"], e:"Según su nivel jerárquico, es decir, económico o social."},
- // Conceptos comparados
- {t:"Conceptos", q:"¿Cuál es la diferencia principal entre raza y etnia?", a:"La raza se basa en rasgos físicos; la etnia en cultura, historia, lengua y tradiciones", w:["Son exactamente lo mismo","La etnia se basa en el color de piel; la raza en la lengua","La raza es cultural y la etnia es económica"], e:"Raza = rasgos físicos compartidos. Etnia = cultura, historia, lengua, tradiciones e identidad."},
- {t:"Conceptos", q:"Un lugar donde se hablan shipibo, asháninka y castellano es un ejemplo de entorno…", a:"Multilingüe", w:["Estratificado","Monocultural","Jerárquico"], e:"Entorno multilingüe: donde se hablan diferentes idiomas o lenguas."},
- {t:"Conceptos", q:"Cuando un niño aprende en su familia y escuela las normas y valores de su sociedad, ocurre la…", a:"Socialización", w:["Estratificación","Movilidad social","Pluriculturalidad"], e:"Socialización: aprender normas, valores y costumbres para funcionar en la sociedad."},
- {t:"Conceptos", q:"Dos vecinos conversan y su diálogo cambia lo que cada uno decide hacer. Esto es un ejemplo de…", a:"Interacción social", w:["Raza","Estratificación social","Entorno multilingüe"], e:"Interacción social: intercambio y comunicación que influye en acciones y reacciones."},
- {t:"Conceptos", q:"El sentimiento de «yo pertenezco a este pueblo y sus tradiciones» se relaciona con la…", a:"Identidad cultural", w:["Movilidad social","Estratificación social","Investigación cuantitativa"], e:"Identidad cultural: sentido de pertenencia a una cultura."},
- {t:"Conceptos", q:"¿Qué palabra clave distingue a la interculturalidad de la simple multiculturalidad?", a:"Intercambio y respeto entre culturas", w:["Solo existir en el mismo lugar","Rasgos físicos compartidos","División por niveles económicos"], e:"Multiculturalidad = coexistir en un espacio; interculturalidad = convivir, comunicarse, intercambiar y respetarse."},
- {t:"Conceptos", q:"La identidad cultural se transmite…", a:"De generación en generación", w:["Solo por leyes del Estado","Por herencia genética","Únicamente en la escuela"], e:"Se transmite de generación en generación."},
- {t:"Conceptos", q:"Las «cosmovisiones» se mencionan en la definición de…", a:"Entorno pluricultural", w:["Entorno multilingüe","Movilidad social","Interacción social"], e:"Entorno pluricultural: culturas con sus propias prácticas, tradiciones, costumbres y cosmovisiones."},
- {t:"Conceptos", q:"La ciencia que estudia la sociedad, los grupos humanos y las interacciones sociales es la…", a:"Sociología", w:["Antropología física","Economía","Psicología"], e:"Sociología: ciencia que estudia la sociedad, los grupos humanos y las interacciones sociales."},
+ {t:"Interculturalidad", q:"¿Cuál de estos es un principio o característica de la interculturalidad?", a:"Reconocimiento de la diversidad", w:["Asimilación de las minorías","Superioridad cultural","Aislamiento de los pueblos"], h:"La interculturalidad <b>valora</b> las diferencias, no las elimina ni las separa.", e:"Principios: reconocimiento de la diversidad, respeto mutuo, relaciones equitativas, diálogo y enriquecimiento mutuo, superación de prejuicios."},
+ {t:"Interculturalidad", q:"¿Cuál NO es un principio de la interculturalidad?", a:"Homogeneización cultural", w:["Respeto mutuo","Relaciones equitativas","Superación de prejuicios"], h:"Busca la opción que haría que <b>todas las culturas sean iguales</b>.", e:"La interculturalidad busca reconocer la diversidad, no volver a todos iguales."},
+ {t:"Interculturalidad", q:"¿Cuántos principios y características de la interculturalidad se estudiaron en el curso?", a:"5", w:["3","4","7"], h:"Recuerda «3R + D + S».", e:"Son 5: reconocimiento de la diversidad, respeto mutuo, relaciones equitativas, diálogo y enriquecimiento mutuo, y superación de prejuicios."},
+ {t:"Interculturalidad", q:"Completa el principio: «Diálogo y ______ mutuo».", a:"enriquecimiento", w:["reconocimiento","respeto","beneficio"], h:"Al dialogar, las culturas se vuelven <b>más ricas</b>.", e:"El principio es «Diálogo y enriquecimiento mutuo»."},
+ {t:"Interculturalidad", q:"«Que las culturas se relacionen en igualdad de condiciones» corresponde al principio de…", a:"Relaciones equitativas", w:["Reconocimiento de la diversidad","Superación de prejuicios","Ciudadanía intercultural"], h:"Igualdad = <b>equidad</b>.", e:"Relaciones equitativas: vínculos en condiciones de igualdad entre culturas."},
+ {t:"Interculturalidad", q:"Dejar de juzgar a otros por estereotipos se relaciona con el principio de…", a:"Superación de prejuicios", w:["Respeto mutuo","Relaciones equitativas","Enfoque educativo"], h:"Un estereotipo es un <b>pre-juicio</b>.", e:"Superación de prejuicios es uno de los 5 principios de la interculturalidad."},
+ {t:"Interculturalidad", q:"¿Cuál grupo contiene SOLO principios de la interculturalidad?", a:"Respeto mutuo · Relaciones equitativas · Superación de prejuicios", w:["Respeto mutuo · Castas · Diálogo","Servicios pertinentes · Prestigio · Poder","Datos primarios · Respeto mutuo · Clases sociales"], h:"Descarta los grupos con palabras de <b>estratificación</b> o de <b>investigación</b>.", e:"Castas, prestigio, poder o datos primarios pertenecen a otros temas."},
+ {t:"Interculturalidad", q:"¿Por qué es importante la interculturalidad? Elige la razón correcta.", a:"Fomenta la convivencia pacífica", w:["Elimina las lenguas originarias","Impone una cultura dominante","Separa a las comunidades"], h:"La única opción <b>positiva</b> para todos.", e:"Fomenta la convivencia pacífica, promueve la educación intercultural, fortalece a las comunidades y mejora a las personas."},
+ {t:"Interculturalidad", q:"¿Cuál NO es una razón de la importancia de la interculturalidad?", a:"Reduce la diversidad de culturas", w:["Promueve la educación intercultural","Fortalece a las comunidades","Mejora a las personas"], h:"Los 4 verbos son: Fomenta, Promueve, Fortalece, Mejora. ¿Cuál no encaja?", e:"La interculturalidad valora la diversidad, no la reduce."},
+ {t:"Interculturalidad", q:"¿Cuántas razones de la importancia de la interculturalidad se mencionan en el curso?", a:"4", w:["2","5","6"], h:"Cuenta los verbos: Fomenta, Promueve, Fortalece, Mejora.", e:"Son 4: convivencia pacífica, educación intercultural, fortalece a las comunidades y mejora a las personas."},
+ {t:"Interculturalidad peruana", q:"¿Cuál es un aspecto clave de la interculturalidad peruana?", a:"Ciudadanía intercultural", w:["Estratificación por castas","Imaginación sociológica","Datos secundarios"], h:"Busca la palabra <b>intercultural</b>.", e:"Aspectos clave: reconocimiento de la diversidad, ciudadanía intercultural, servicios pertinentes, lucha contra la discriminación y enfoque educativo."},
+ {t:"Interculturalidad peruana", q:"¿Cuál NO es un aspecto clave de la interculturalidad peruana?", a:"Movilidad social", w:["Servicios pertinentes","Lucha contra la discriminación","Enfoque educativo"], h:"Una de estas opciones pertenece al tema de <b>estratificación</b>.", e:"La movilidad social es un tema de estratificación, no un aspecto de la interculturalidad peruana."},
+ {t:"Interculturalidad peruana", q:"Que el Estado brinde salud y educación adaptadas a la lengua y cultura de cada pueblo se relaciona con…", a:"Servicios pertinentes", w:["Relaciones equitativas","Datos cualitativos","Prestigio"], h:"Salud y educación son <b>servicios</b>.", e:"Servicios pertinentes es un aspecto clave de la interculturalidad peruana."},
+ {t:"Interculturalidad peruana", q:"¿Cuántos aspectos clave de la interculturalidad peruana se estudiaron?", a:"5", w:["3","4","8"], h:"R-C-S-L-E", e:"Son 5: reconocimiento de la diversidad, ciudadanía intercultural, servicios pertinentes, lucha contra la discriminación y enfoque educativo."},
+ {t:"Interculturalidad peruana", q:"¿Qué aspecto aparece TANTO en los principios de la interculturalidad como en los aspectos clave de la interculturalidad peruana?", a:"Reconocimiento de la diversidad", w:["Servicios pertinentes","Respeto mutuo","Enfoque educativo"], h:"Es la primera «R» de ambas listas.", e:"«Reconocimiento de la diversidad» aparece en ambas listas."},
+ {t:"Ucayali", q:"¿Por qué es importante la cultura en Ucayali?", a:"Porque conserva las tradiciones, costumbres y lenguas de sus pueblos indígenas", w:["Porque elimina las diferencias entre pueblos","Porque solo se habla castellano","Porque divide a la sociedad en clases"], h:"La palabra clave es <b>conservar</b>.", e:"La cultura en Ucayali conserva las tradiciones, costumbres y lenguas de sus pueblos indígenas."},
+ {t:"Ucayali", q:"¿Cuál es la importancia de la interculturalidad en Ucayali?", a:"Permite la convivencia respetuosa entre los diferentes pueblos y culturas de la región", w:["Permite que una sola cultura domine la región","Permite medir la sociedad con estadísticas","Permite clasificar a las personas por rasgos físicos"], h:"Interculturalidad = <b>convivir con respeto</b>.", e:"La interculturalidad en Ucayali permite la convivencia respetuosa entre sus pueblos y culturas."},
+ {t:"Ucayali", q:"Según el curso, la cultura de Ucayali conserva principalmente…", a:"Tradiciones, costumbres y lenguas de sus pueblos indígenas", w:["Solo sus edificios coloniales","Únicamente su economía","Los sistemas de castas"], h:"Piensa en los <b>pueblos indígenas</b>.", e:"Conserva tradiciones, costumbres y lenguas de sus pueblos indígenas."},
+ {t:"Sociología", q:"¿Cuál es un motivo de la importancia de la sociología?", a:"Comprensión de la sociedad", w:["Clasificación de razas","Imposición de normas","Eliminación de culturas"], h:"Comprender, Analizar, Criticar, Aplicar.", e:"Importancia: comprensión de la sociedad, análisis de fenómenos sociales, visión crítica y reflexiva, aplicación en diversas áreas."},
+ {t:"Sociología", q:"¿Cuál NO forma parte de la importancia de la sociología?", a:"Predicción exacta del futuro", w:["Análisis de fenómenos sociales","Visión crítica y reflexiva","Aplicación en diversas áreas"], h:"Ninguna ciencia social puede hacer algo <b>exacto</b> con el futuro.", e:"La sociología no predice exactamente el futuro."},
+ {t:"Sociología", q:"¿Cuántos pilares tienen los fundamentos de la sociología?", a:"4", w:["3","5","7"], h:"Conceptos, Teorías, Métodos, Imaginación.", e:"Son 4 pilares: conceptos clave, teorías sociológicas, métodos de investigación e imaginación sociológica."},
+ {t:"Sociología", q:"¿Cuál de estos es un pilar de los fundamentos de la sociología?", a:"Imaginación sociológica", w:["Relaciones equitativas","Servicios pertinentes","Movilidad social"], h:"Busca la opción que tenga la palabra <b>sociológica</b>.", e:"Los 4 pilares: conceptos clave, teorías sociológicas, métodos de investigación e imaginación sociológica."},
+ {t:"Sociología", q:"¿Cuál NO es un fundamento (pilar) de la sociología?", a:"Lucha contra la discriminación", w:["Conceptos clave","Teorías sociológicas","Métodos de investigación"], h:"Una opción viene de la lista de la <b>interculturalidad peruana</b>.", e:"«Lucha contra la discriminación» es un aspecto de la interculturalidad peruana."},
+ {t:"Sociología", q:"Los fundamentos de la sociología son cuatro pilares que…", a:"Se complementan entre sí", w:["Se contradicen entre sí","Son independientes y opcionales","Solo se usan en economía"], h:"Un edificio necesita <b>todos</b> sus pilares juntos.", e:"Los cuatro pilares se complementan entre sí."},
+ {t:"Investigación", q:"¿Por qué es importante la investigación en sociología?", a:"Ayuda a entender la sociedad, identificar sus problemas y buscar soluciones", w:["Sirve para imponer una cultura","Solo sirve para hacer encuestas","Permite ignorar los problemas sociales"], h:"Entender → identificar → <b>solucionar</b>.", e:"Nos ayuda a entender la sociedad, identificar sus problemas y buscar soluciones para mejorar la vida de las personas."},
+ {t:"Investigación", q:"¿Qué tipo de investigación estudia una situación mediante números y estadísticas?", a:"Investigación cuantitativa", w:["Investigación cualitativa","Investigación etnográfica","Imaginación sociológica"], h:"Números = <b>cantidad</b>.", e:"La cuantitativa usa números y estadísticas para obtener resultados medibles."},
+ {t:"Investigación", q:"¿Qué tipo de investigación permite conocer opiniones, experiencias y comportamientos de las personas?", a:"Investigación cualitativa", w:["Investigación cuantitativa","Investigación estadística","Estratificación social"], h:"Opiniones y experiencias son <b>cualidades</b>.", e:"La cualitativa permite conocer opiniones, experiencias y comportamientos para conocer mejor la realidad social."},
+ {t:"Investigación", q:"La investigación cuantitativa es importante porque permite…", a:"Obtener resultados medibles y tomar mejores decisiones", w:["Conocer emociones sin medirlas","Evitar el uso de datos","Clasificar culturas por su prestigio"], h:"Si usa números, sus resultados se pueden <b>medir</b>.", e:"Usa números y estadísticas para obtener resultados medibles y tomar mejores decisiones."},
+ {t:"Investigación", q:"Una entrevista a profundidad sobre las experiencias de migrantes es un ejemplo de investigación…", a:"Cualitativa", w:["Cuantitativa","Estratificada","Multilingüe"], h:"Se buscan <b>experiencias</b>, no porcentajes.", e:"Conocer experiencias y opiniones es propio de la investigación cualitativa."},
+ {t:"Investigación", q:"Una encuesta que calcula el porcentaje de hogares con internet es un ejemplo de investigación…", a:"Cuantitativa", w:["Cualitativa","Intercultural","Pluricultural"], h:"Un porcentaje es un <b>número</b>.", e:"Porcentajes y estadísticas = investigación cuantitativa."},
+ {t:"Proceso de investigación", q:"¿Cuántos pasos tiene el proceso de investigación sociológica?", a:"7", w:["5","6","8"], h:"Cuenta las letras de D-R-F-S-R-I-E.", e:"7 pasos: definir el problema, revisar la literatura, formular hipótesis, seleccionar el diseño, recopilar datos, interpretar resultados y elaborar el informe."},
+ {t:"Proceso de investigación", q:"¿Cuál es el PRIMER paso del proceso de investigación sociológica?", a:"Definir el problema", w:["Revisar la literatura","Formular hipótesis","Recopilar los datos"], h:"Antes de investigar, debes saber <b>qué</b> vas a investigar.", e:"Se empieza definiendo el problema."},
+ {t:"Proceso de investigación", q:"¿Cuál es el ÚLTIMO paso del proceso de investigación sociológica?", a:"Elaborar el informe", w:["Interpretar los resultados","Recopilar los datos","Formular hipótesis"], h:"Al final se <b>escribe</b> todo lo encontrado.", e:"El proceso termina con la elaboración del informe."},
+ {t:"Proceso de investigación", q:"En el proceso de investigación sociológica, ¿qué paso va después de «Revisar la literatura»?", a:"Formular hipótesis", w:["Definir el problema","Recopilar los datos","Elaborar el informe"], h:"D-R-<b>F</b>-S-R-I-E", e:"Orden: definir problema → revisar literatura → formular hipótesis → …"},
+ {t:"Proceso de investigación", q:"En el proceso de investigación sociológica, ¿qué paso va después de «Formular hipótesis»?", a:"Seleccionar el diseño de investigación", w:["Recopilar los datos","Revisar la literatura","Interpretar los resultados"], h:"D-R-F-<b>S</b>-R-I-E", e:"… formular hipótesis → seleccionar el diseño de investigación → recopilar los datos …"},
+ {t:"Proceso de investigación", q:"En el proceso de investigación sociológica, ¿qué paso va ANTES de «Interpretar los resultados»?", a:"Recopilar los datos", w:["Elaborar el informe","Formular hipótesis","Definir el problema"], h:"No puedes interpretar algo que aún no <b>tienes</b>.", e:"… recopilar los datos → interpretar los resultados → elaborar el informe."},
+ {t:"Proceso de investigación", q:"¿Cuál es el 2.º paso del proceso de investigación sociológica?", a:"Revisar la literatura", w:["Formular hipótesis","Seleccionar el diseño de investigación","Definir el problema"], h:"D-<b>R</b>-F-S-R-I-E: primero lees lo que otros ya escribieron.", e:"1. Definir el problema, 2. Revisar la literatura."},
+ {t:"Proceso de investigación", q:"¿Cuál NO es uno de los 7 pasos del proceso de investigación sociológica?", a:"Publicar en redes sociales", w:["Revisar la literatura","Interpretar los resultados","Seleccionar el diseño de investigación"], h:"¿Cuál suena menos académico?", e:"Los 7 pasos no incluyen publicar en redes sociales."},
+ {t:"Proceso de investigación", q:"¿Cuál es el orden correcto de estos pasos del proceso de investigación sociológica?", a:"Definir el problema → Formular hipótesis → Recopilar datos → Elaborar el informe", w:["Formular hipótesis → Definir el problema → Elaborar el informe → Recopilar datos","Recopilar datos → Definir el problema → Formular hipótesis → Elaborar el informe","Elaborar el informe → Recopilar datos → Formular hipótesis → Definir el problema"], h:"Empieza por <b>definir</b> y termina con el <b>informe</b>.", e:"Definir el problema, revisar literatura, formular hipótesis, seleccionar diseño, recopilar datos, interpretar resultados, elaborar el informe."},
+ {t:"Método científico", q:"¿Cuántos pasos del método científico se mencionan en el curso?", a:"8", w:["6","7","10"], h:"Uno más que el proceso de investigación sociológica.", e:"8 pasos: seleccionar un tema, definir el problema, investigar fuentes existentes, formular hipótesis, elegir método y diseñar estudio, recopilar datos, analizar resultados, informar hallazgos."},
+ {t:"Método científico", q:"¿Cuál es el PRIMER paso del método científico según el curso?", a:"Seleccionar un tema", w:["Definir el problema","Formular hipótesis","Investigar fuentes existentes"], h:"<b>T</b>-D-I-F-E-R-A-I", e:"El método científico empieza seleccionando un tema."},
+ {t:"Método científico", q:"¿Cuál es el ÚLTIMO paso del método científico?", a:"Informar los hallazgos", w:["Analizar los resultados","Recopilar datos","Elaborar el informe"], h:"Ojo: «Elaborar el informe» es del <b>otro</b> proceso.", e:"Termina con informar los hallazgos."},
+ {t:"Método científico", q:"En el método científico, ¿qué paso va después de «Definir el problema»?", a:"Investigar fuentes existentes", w:["Seleccionar un tema","Formular hipótesis","Recopilar datos"], h:"T-D-<b>I</b>-F-E-R-A-I", e:"Seleccionar tema → definir problema → investigar fuentes existentes → formular hipótesis …"},
+ {t:"Método científico", q:"En el método científico, ¿qué paso va después de «Formular hipótesis»?", a:"Elegir un método de investigación y diseñar un estudio", w:["Analizar los resultados","Investigar fuentes existentes","Informar los hallazgos"], h:"T-D-I-F-<b>E</b>-R-A-I", e:"… formular hipótesis → elegir un método y diseñar un estudio → recopilar datos …"},
+ {t:"Método científico", q:"En el método científico, ¿qué paso va entre «Recopilar datos» e «Informar los hallazgos»?", a:"Analizar los resultados", w:["Formular hipótesis","Definir el problema","Seleccionar un tema"], h:"T-D-I-F-E-R-<b>A</b>-I", e:"Recopilar datos → analizar los resultados → informar los hallazgos."},
+ {t:"Método científico", q:"¿Qué paso tiene el método científico pero NO el proceso de investigación sociológica (7 pasos)?", a:"Seleccionar un tema", w:["Definir el problema","Formular hipótesis","Recopilar datos"], h:"Es el paso que va <b>antes</b> de definir el problema.", e:"El método científico arranca con «Seleccionar un tema»; el proceso sociológico arranca con «Definir el problema»."},
+ {t:"Método científico", q:"¿Qué paso aparece en AMBOS: el método científico y el proceso de investigación sociológica?", a:"Formular hipótesis", w:["Seleccionar un tema","Informar los hallazgos","Revisar la literatura"], h:"Está en la <b>F</b> de ambas siglas.", e:"Ambos incluyen definir el problema, formular hipótesis y recopilar datos."},
+ {t:"Tipos de datos", q:"¿Cuántos tipos de datos presenta la investigación sociológica según el curso?", a:"4", w:["2","3","5"], h:"2 por origen + 2 por naturaleza.", e:"Datos primarios, secundarios, cualitativos y cuantitativos."},
+ {t:"Tipos de datos", q:"¿Cuál de estos es un tipo de dato de la investigación sociológica?", a:"Datos secundarios", w:["Datos culturales","Datos étnicos","Datos jerárquicos"], h:"Primarios y… ¿qué viene después del primero?", e:"Tipos: primarios, secundarios, cualitativos y cuantitativos."},
+ {t:"Tipos de datos", q:"Los datos que el investigador recoge directamente (encuestas, entrevistas propias) son…", a:"Datos primarios", w:["Datos secundarios","Datos jerárquicos","Datos multiculturales"], h:"De <b>primera</b> mano.", e:"Primarios: recogidos de primera mano por el investigador."},
+ {t:"Tipos de datos", q:"Usar estadísticas del censo hecho por otra institución es trabajar con…", a:"Datos secundarios", w:["Datos primarios","Datos cualitativos","Datos culturales"], h:"Los datos llegan de <b>segunda</b> mano.", e:"Secundarios: datos ya recopilados por otros."},
+ {t:"Tipos de datos", q:"¿Cuál NO es un tipo de dato de la investigación sociológica?", a:"Datos interculturales", w:["Datos primarios","Datos cualitativos","Datos cuantitativos"], h:"Esa palabra pertenece a otro tema del curso.", e:"Los 4 tipos: primarios, secundarios, cualitativos y cuantitativos."},
+ {t:"Estratificación", q:"¿Cuál es un factor que influye en la estratificación social?", a:"Prestigio", w:["Diálogo","Socialización","Hipótesis"], h:"Factores: económicos, no económicos, <b>poder</b> y… otra palabra con P.", e:"Factores: económicos, no económicos, poder y prestigio."},
+ {t:"Estratificación", q:"¿Cuál NO es un factor que influye en la estratificación social?", a:"Interculturalidad", w:["Poder","Prestigio","Factores económicos"], h:"Tres opciones hablan de jerarquía; una habla de <b>convivencia</b>.", e:"Factores: económicos, no económicos, poder y prestigio."},
+ {t:"Estratificación", q:"¿Cuáles son los factores que influyen en la estratificación social?", a:"Económicos, no económicos, poder y prestigio", w:["Raza, etnia, lengua y religión","Esclavitud, castas, estamentos y clases","Primarios, secundarios, cualitativos y cuantitativos"], h:"Ojo: los <b>sistemas</b> no son lo mismo que los <b>factores</b>.", e:"Económicos, no económicos, poder y prestigio."},
+ {t:"Estratificación", q:"¿Cuántos sistemas de estratificación social hay según el curso?", a:"4", w:["2","3","5"], h:"Esclavitud, castas, estamentos, clases.", e:"Esclavitud, castas, estamentos y clases sociales."},
+ {t:"Estratificación", q:"¿Cuáles son los 4 sistemas de estratificación social?", a:"Esclavitud, castas, estamentos y clases sociales", w:["Económicos, no económicos, poder y prestigio","Raza, etnia, cultura e identidad","Primarios, secundarios, cualitativos y cuantitativos"], h:"Piensa en formas <b>históricas</b> de organizar la sociedad.", e:"Esclavitud, castas, estamentos y clases sociales."},
+ {t:"Estratificación", q:"¿Cuál de estos es un sistema de estratificación social?", a:"Estamentos", w:["Prestigio","Etnias","Hipótesis"], h:"Nobleza, clero y pueblo eran <b>estamentos</b> medievales.", e:"Sistemas: esclavitud, castas, estamentos y clases sociales. (Prestigio es un factor, no un sistema.)"},
+ {t:"Estratificación", q:"¿Cuál NO es un sistema de estratificación social?", a:"Poder", w:["Esclavitud","Castas","Clases sociales"], h:"Uno de estos es un <b>factor</b>, no un sistema.", e:"El poder es un FACTOR de estratificación, no un sistema."},
+ {t:"Estratificación", q:"«Poder» y «prestigio» son, en estratificación social…", a:"Factores que influyen en la estratificación", w:["Sistemas de estratificación","Tipos de movilidad social","Tipos de datos"], h:"Influyen = <b>factores</b>.", e:"Son factores; los sistemas son esclavitud, castas, estamentos y clases."},
+ {t:"Estratificación", q:"Una persona que pasa de una posición social a otra superior o inferior experimenta…", a:"Movilidad social", w:["Estratificación social","Socialización","Interacción social"], h:"Pasar de un lugar a otro = <b>moverse</b>.", e:"Movilidad social: cambio de una posición social a otra, superior o inferior."},
+ {t:"Estratificación", q:"La estratificación social divide a la sociedad en grupos según su nivel…", a:"Jerárquico (económico o social)", w:["Lingüístico","Geográfico","Religioso"], h:"Estratos = capas de <b>arriba a abajo</b>.", e:"Según su nivel jerárquico, es decir, económico o social."},
+ {t:"Conceptos", q:"¿Cuál es la diferencia principal entre raza y etnia?", a:"La raza se basa en rasgos físicos; la etnia en cultura, historia, lengua y tradiciones", w:["Son exactamente lo mismo","La etnia se basa en el color de piel; la raza en la lengua","La raza es cultural y la etnia es económica"], h:"Raza = <b>cuerpo</b>; etnia = <b>cultura</b>.", e:"Raza = rasgos físicos compartidos. Etnia = cultura, historia, lengua, tradiciones e identidad."},
+ {t:"Conceptos", q:"Un lugar donde se hablan shipibo, asháninka y castellano es un ejemplo de entorno…", a:"Multilingüe", w:["Estratificado","Monocultural","Jerárquico"], h:"<b>Lingüe</b> viene de lengua.", e:"Entorno multilingüe: donde se hablan diferentes idiomas o lenguas."},
+ {t:"Conceptos", q:"Cuando un niño aprende en su familia y escuela las normas y valores de su sociedad, ocurre la…", a:"Socialización", w:["Estratificación","Movilidad social","Pluriculturalidad"], h:"Aprende a vivir en <b>sociedad</b>.", e:"Socialización: aprender normas, valores y costumbres para funcionar en la sociedad."},
+ {t:"Conceptos", q:"Dos vecinos conversan y su diálogo cambia lo que cada uno decide hacer. Esto es un ejemplo de…", a:"Interacción social", w:["Raza","Estratificación social","Entorno multilingüe"], h:"Inter-<b>acción</b>: acciones y reacciones.", e:"Interacción social: intercambio y comunicación que influye en acciones y reacciones."},
+ {t:"Conceptos", q:"El sentimiento de «yo pertenezco a este pueblo y sus tradiciones» se relaciona con la…", a:"Identidad cultural", w:["Movilidad social","Estratificación social","Investigación cuantitativa"], h:"«¿Quién soy?» → <b>identidad</b>.", e:"Identidad cultural: sentido de pertenencia a una cultura."},
+ {t:"Conceptos", q:"¿Qué idea distingue a la interculturalidad de la simple multiculturalidad?", a:"Intercambio y respeto entre culturas", w:["Solo existir en el mismo lugar","Rasgos físicos compartidos","División por niveles económicos"], h:"<b>Inter</b> = entre: las culturas se relacionan.", e:"Multiculturalidad = coexistir en un espacio; interculturalidad = convivir, comunicarse, intercambiar y respetarse."},
+ {t:"Conceptos", q:"La identidad cultural se transmite…", a:"De generación en generación", w:["Solo por leyes del Estado","Por herencia genética","Únicamente en la escuela"], h:"De abuelos a padres, de padres a hijos…", e:"Se transmite de generación en generación."},
+ {t:"Conceptos", q:"Las «cosmovisiones» se mencionan en la definición de…", a:"Entorno pluricultural", w:["Entorno multilingüe","Movilidad social","Interacción social"], h:"Cosmovisión = forma de ver el mundo de cada <b>cultura</b>.", e:"Entorno pluricultural: culturas con sus propias prácticas, tradiciones, costumbres y cosmovisiones."},
+ {t:"Conceptos", q:"La ciencia que estudia la sociedad, los grupos humanos y las interacciones sociales es la…", a:"Sociología", w:["Antropología física","Economía","Psicología"], h:"<b>Socio</b> = sociedad; <b>logía</b> = estudio.", e:"Sociología: ciencia que estudia la sociedad, los grupos humanos y las interacciones sociales."},
 ];
 Q.push(...H);
 
-// --- Verdadero / Falso
 const TF = [
- {t:"Verdadero o falso", q:"La cultura es el conjunto de costumbres, creencias, valores y tradiciones de una sociedad.", tf:true, e:"Es la definición de cultura."},
- {t:"Verdadero o falso", q:"La interculturalidad implica que una cultura se imponga sobre las demás.", tf:false, e:"Implica convivencia, comunicación, intercambio y RESPETO entre culturas."},
- {t:"Verdadero o falso", q:"El respeto mutuo es un principio de la interculturalidad.", tf:true, e:"Es uno de sus 5 principios."},
- {t:"Verdadero o falso", q:"La identidad cultural se transmite de generación en generación.", tf:true, e:"Así lo define el curso."},
- {t:"Verdadero o falso", q:"La raza se define por la lengua, la historia y las tradiciones de un grupo.", tf:false, e:"Eso es la ETNIA. La raza se refiere a características físicas compartidas."},
- {t:"Verdadero o falso", q:"La etnia se enfoca en la identidad cultural y el sentido de pertenencia a un grupo.", tf:true, e:"Correcto, así se define la etnia."},
- {t:"Verdadero o falso", q:"La investigación cuantitativa se basa en números y estadísticas.", tf:true, e:"Busca resultados medibles."},
- {t:"Verdadero o falso", q:"La investigación cualitativa se basa principalmente en estadísticas y porcentajes.", tf:false, e:"La cualitativa estudia opiniones, experiencias y comportamientos."},
- {t:"Verdadero o falso", q:"El proceso de investigación sociológica tiene 7 pasos.", tf:true, e:"Definir el problema, revisar literatura, formular hipótesis, seleccionar diseño, recopilar datos, interpretar resultados, elaborar informe."},
- {t:"Verdadero o falso", q:"El primer paso del proceso de investigación sociológica es formular hipótesis.", tf:false, e:"El primero es definir el problema."},
- {t:"Verdadero o falso", q:"El método científico, según el curso, empieza con «Seleccionar un tema».", tf:true, e:"Correcto."},
- {t:"Verdadero o falso", q:"El último paso del método científico es «Informar los hallazgos».", tf:true, e:"Correcto."},
- {t:"Verdadero o falso", q:"Los datos primarios y secundarios son tipos de datos de la investigación sociológica.", tf:true, e:"Junto con los cualitativos y cuantitativos."},
- {t:"Verdadero o falso", q:"La movilidad social solo puede ser hacia una posición superior.", tf:false, e:"Puede ser superior o inferior."},
- {t:"Verdadero o falso", q:"Las castas son un sistema de estratificación social.", tf:true, e:"Sistemas: esclavitud, castas, estamentos y clases sociales."},
- {t:"Verdadero o falso", q:"El prestigio es uno de los 4 sistemas de estratificación social.", tf:false, e:"El prestigio es un FACTOR; los sistemas son esclavitud, castas, estamentos y clases sociales."},
- {t:"Verdadero o falso", q:"El poder es un factor que influye en la estratificación social.", tf:true, e:"Factores: económicos, no económicos, poder y prestigio."},
- {t:"Verdadero o falso", q:"Solo los factores económicos influyen en la estratificación social.", tf:false, e:"También los no económicos, el poder y el prestigio."},
- {t:"Verdadero o falso", q:"Un entorno multilingüe es un lugar donde se hablan diferentes idiomas o lenguas.", tf:true, e:"Correcto."},
- {t:"Verdadero o falso", q:"La pluriculturalidad es la presencia de diferentes culturas dentro de una misma sociedad.", tf:true, e:"Correcto."},
- {t:"Verdadero o falso", q:"La socialización es el proceso por el que aprendemos normas, valores y costumbres de la sociedad.", tf:true, e:"Para poder funcionar en ella."},
- {t:"Verdadero o falso", q:"La interculturalidad en Ucayali permite la convivencia respetuosa entre sus pueblos y culturas.", tf:true, e:"Así lo plantea el curso."},
- {t:"Verdadero o falso", q:"La cultura en Ucayali es importante porque reemplaza las lenguas indígenas por el castellano.", tf:false, e:"Es importante porque CONSERVA las tradiciones, costumbres y lenguas de sus pueblos indígenas."},
- {t:"Verdadero o falso", q:"La imaginación sociológica es uno de los fundamentos de la sociología.", tf:true, e:"Junto con conceptos clave, teorías sociológicas y métodos de investigación."},
- {t:"Verdadero o falso", q:"«Servicios pertinentes» es un aspecto clave de la interculturalidad peruana.", tf:true, e:"Correcto."},
- {t:"Verdadero o falso", q:"La estratificación social divide a la sociedad en grupos según su nivel jerárquico.", tf:true, e:"Económico o social."},
- {t:"Verdadero o falso", q:"La sociología estudia únicamente a los individuos aislados, no a los grupos.", tf:false, e:"Estudia la sociedad, los grupos humanos y las interacciones sociales."},
- {t:"Verdadero o falso", q:"La investigación sociológica ayuda a identificar problemas sociales y buscar soluciones.", tf:true, e:"Para mejorar la vida de las personas."},
-];
+ ["Conceptos","La cultura es el conjunto de costumbres, creencias, valores y tradiciones de una sociedad.",true,"Es la definición de cultura.","Repasa la definición de cultura palabra por palabra."],
+ ["Interculturalidad","La interculturalidad implica que una cultura se imponga sobre las demás.",false,"Implica convivencia, comunicación, intercambio y RESPETO entre culturas.","¿«Imponer» suena a respeto?"],
+ ["Interculturalidad","El respeto mutuo es un principio de la interculturalidad.",true,"Es uno de sus 5 principios.","Recuerda «3R + D + S»."],
+ ["Conceptos","La identidad cultural se transmite de generación en generación.",true,"Así lo define el curso.","Piensa en abuelos, padres e hijos."],
+ ["Conceptos","La raza se define por la lengua, la historia y las tradiciones de un grupo.",false,"Eso es la ETNIA. La raza se refiere a características físicas compartidas.","Raza = cuerpo; etnia = cultura."],
+ ["Conceptos","La etnia se enfoca en la identidad cultural y el sentido de pertenencia a un grupo.",true,"Correcto, así se define la etnia.","Raza = cuerpo; etnia = cultura."],
+ ["Investigación","La investigación cuantitativa se basa en números y estadísticas.",true,"Busca resultados medibles.","Cuanti → cantidad."],
+ ["Investigación","La investigación cualitativa se basa principalmente en estadísticas y porcentajes.",false,"La cualitativa estudia opiniones, experiencias y comportamientos.","Cuali → cualidades."],
+ ["Proceso de investigación","El proceso de investigación sociológica tiene 7 pasos.",true,"Definir, revisar, formular, seleccionar, recopilar, interpretar, elaborar.","Cuenta D-R-F-S-R-I-E."],
+ ["Proceso de investigación","El primer paso del proceso de investigación sociológica es formular hipótesis.",false,"El primero es definir el problema.","¿Puedes formular una hipótesis sin saber cuál es el problema?"],
+ ["Método científico","El método científico, según el curso, empieza con «Seleccionar un tema».",true,"Correcto.","T-D-I-F-E-R-A-I"],
+ ["Método científico","El último paso del método científico es «Informar los hallazgos».",true,"Correcto.","T-D-I-F-E-R-A-I"],
+ ["Tipos de datos","Los datos primarios y secundarios son tipos de datos de la investigación sociológica.",true,"Junto con los cualitativos y cuantitativos.","2 por origen + 2 por naturaleza."],
+ ["Estratificación","La movilidad social solo puede ser hacia una posición superior.",false,"Puede ser superior o inferior.","Cuidado con la palabra «solo»."],
+ ["Estratificación","Las castas son un sistema de estratificación social.",true,"Sistemas: esclavitud, castas, estamentos y clases sociales.","Piensa en la India tradicional."],
+ ["Estratificación","El prestigio es uno de los 4 sistemas de estratificación social.",false,"El prestigio es un FACTOR; los sistemas son esclavitud, castas, estamentos y clases sociales.","¿Factor o sistema?"],
+ ["Estratificación","El poder es un factor que influye en la estratificación social.",true,"Factores: económicos, no económicos, poder y prestigio.","¿Factor o sistema?"],
+ ["Estratificación","Solo los factores económicos influyen en la estratificación social.",false,"También los no económicos, el poder y el prestigio.","Cuidado con la palabra «solo»."],
+ ["Conceptos","Un entorno multilingüe es un lugar donde se hablan diferentes idiomas o lenguas.",true,"Correcto.","Lingüe = lengua."],
+ ["Conceptos","La pluriculturalidad es la presencia de diferentes culturas dentro de una misma sociedad.",true,"Correcto.","Pluri = muchas."],
+ ["Conceptos","La socialización es el proceso por el que aprendemos normas, valores y costumbres de la sociedad.",true,"Para poder funcionar en ella.","Aprender a vivir en sociedad."],
+ ["Ucayali","La interculturalidad en Ucayali permite la convivencia respetuosa entre sus pueblos y culturas.",true,"Así lo plantea el curso.","Interculturalidad = convivir con respeto."],
+ ["Ucayali","La cultura en Ucayali es importante porque reemplaza las lenguas indígenas por el castellano.",false,"Es importante porque CONSERVA las tradiciones, costumbres y lenguas de sus pueblos indígenas.","¿Reemplazar o conservar?"],
+ ["Sociología","La imaginación sociológica es uno de los fundamentos de la sociología.",true,"Junto con conceptos clave, teorías sociológicas y métodos de investigación.","Conceptos, Teorías, Métodos, I…"],
+ ["Interculturalidad peruana","«Servicios pertinentes» es un aspecto clave de la interculturalidad peruana.",true,"Correcto.","R-C-S-L-E"],
+ ["Estratificación","La estratificación social divide a la sociedad en grupos según su nivel jerárquico.",true,"Económico o social.","Estratos = capas."],
+ ["Sociología","La sociología estudia únicamente a los individuos aislados, no a los grupos.",false,"Estudia la sociedad, los grupos humanos y las interacciones sociales.","Cuidado con «únicamente»."],
+ ["Investigación","La investigación sociológica ayuda a identificar problemas sociales y buscar soluciones.",true,"Para mejorar la vida de las personas.","Entender → identificar → solucionar."],
+].map(([t,q,tf,e,h])=>({t,q,tf,e,h}));
 Q.push(...TF);
 Q.forEach((q,i)=>q.id=i);
 
+// Tarjetas: las 30 preguntas originales del curso
+const CARDS = [
+ ["¿Qué entiende por cultura?","Es el conjunto de costumbres, creencias, valores y tradiciones de una sociedad."],
+ ["¿Qué entiende por identidad cultural?","Es el sentido de pertenencia a una cultura, sus costumbres y tradiciones que definen a un grupo y se transmiten de generación en generación."],
+ ["¿Qué es la interculturalidad?","Es la convivencia, comunicación, intercambio y respeto entre personas de diferentes culturas."],
+ ["¿Cuáles son los principios y características de la interculturalidad?",["Reconocimiento de la diversidad","Respeto mutuo","Relaciones equitativas","Diálogo y enriquecimiento mutuo","Superación de prejuicios"]],
+ ["¿Por qué es importante la interculturalidad?",["Fomenta la convivencia pacífica","Promueve la educación intercultural","Fortalece a las comunidades","Mejora a las personas"]],
+ ["Mencione los aspectos claves de la interculturalidad peruana.",["Reconocimiento de la diversidad","Ciudadanía intercultural","Servicios pertinentes","Lucha contra la discriminación","Enfoque educativo"]],
+ ["¿Por qué es importante la cultura en Ucayali?","Porque conserva las tradiciones, costumbres y lenguas de sus pueblos indígenas."],
+ ["Mencione la importancia de la interculturalidad en Ucayali.","Permite la convivencia respetuosa entre los diferentes pueblos y culturas de la región."],
+ ["¿Qué es la sociología?","Es la ciencia que estudia la sociedad, los grupos humanos y las interacciones sociales."],
+ ["¿Cuál es la importancia de la sociología?",["Comprensión de la sociedad","Análisis de fenómenos sociales","Visión crítica y reflexiva","Aplicación en diversas áreas"]],
+ ["Mencione los fundamentos de la sociología.",["Conceptos clave","Teorías sociológicas","Métodos de investigación","Imaginación sociológica"]],
+ ["¿Por qué es importante la investigación en sociología?","Porque nos ayuda a entender la sociedad, identificar sus problemas y buscar soluciones para mejorar la vida de las personas."],
+ ["¿Por qué es importante la investigación cuantitativa?","Porque permite estudiar una situación mediante números y estadísticas para obtener resultados medibles y tomar mejores decisiones."],
+ ["¿Por qué es importante la investigación cualitativa?","Porque permite conocer opiniones, experiencias y comportamientos de las personas, para conocer mejor su realidad social."],
+ ["El proceso de investigación sociológica presenta 7 pasos. Menciónelos.",["Definir el problema","Revisar la literatura","Formular hipótesis","Seleccionar el diseño de investigación","Recopilar los datos","Interpretar los resultados","Elaborar el informe"]],
+ ["Mencione los pasos del método científico.",["Seleccionar un tema","Definir el problema","Investigar fuentes existentes","Formular hipótesis","Elegir un método de investigación y diseñar un estudio","Recopilar datos","Analizar los resultados","Informar los hallazgos"]],
+ ["¿Qué tipo de datos presenta la investigación sociológica?",["Datos primarios","Datos secundarios","Datos cualitativos","Datos cuantitativos"]],
+ ["Defina socialización.","Es el proceso mediante el cual aprendemos las normas, valores y costumbres de la sociedad para poder funcionar en ella."],
+ ["Defina interacción social.","Es la relación, proceso de intercambio y comunicación entre individuos que influye en sus acciones y reacciones."],
+ ["Defina raza.","Es una clasificación de características físicas compartidas, como el color de piel y otros rasgos."],
+ ["Defina etnia.","Grupo de personas que comparten una cultura, historia, lengua y tradiciones. Se enfoca en la identidad cultural y el sentido de pertenencia a un grupo."],
+ ["Defina pluriculturalidad.","Es la presencia de diferentes culturas dentro de una misma sociedad."],
+ ["Defina multiculturalidad.","Es la existencia y convivencia de diferentes culturas en un mismo espacio geográfico."],
+ ["Defina entorno pluricultural.","Es un espacio donde existen diferentes culturas con sus propias prácticas, tradiciones, costumbres y cosmovisiones."],
+ ["Defina entorno multilingüe.","Es un lugar o país donde se hablan diferentes idiomas o lenguas."],
+ ["¿Qué son los entornos multiétnicos?","Describen una sociedad que comprende diferentes etnias, es decir, grupos de personas que comparten una identidad cultural en común."],
+ ["¿Qué es la estratificación de clases sociales?","Es la división de la sociedad en grupos según su nivel jerárquico, es decir, económico o social."],
+ ["¿Qué factores influyen en la estratificación social?",["Económicos","No económicos","Poder","Prestigio"]],
+ ["Mencione los 4 sistemas de estratificación social.",["Esclavitud","Castas","Estamentos","Clases sociales"]],
+ ["Defina movilidad social.","Es el cambio de una persona o grupo de una posición social a otra, ya sea superior o inferior."],
+];
+
 /* ================== UTILIDADES ================== */
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const $ = s=>document.querySelector(s);
-const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const vibrate=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch{}};
+function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+
+// íconos flotando en el fondo
+(()=>{const f=$('#floaters'),ic=['🌎','🤝','📚','🧠','🔎','🏛️','🌳','💡','🗣️','📊'];
+  for(let i=0;i<12;i++){const s=document.createElement('span');s.textContent=ic[i%ic.length];s.style.left=(Math.random()*95)+'vw';
+    s.style.animationDuration=(18+Math.random()*20)+'s';s.style.animationDelay=(-Math.random()*30)+'s';s.style.fontSize=(20+Math.random()*24)+'px';f.appendChild(s)}})();
 
 /* ================== SONIDO ================== */
-let soundOn = store.get('qs_sound', true), AC;
-function beep(freqs, dur=.12, type='sine', vol=.12){
-  if(!soundOn) return;
-  try{
-    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
-    let t=AC.currentTime;
-    freqs.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
-      g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur);t+=dur*.8;});
-  }catch{}
-}
-const sfx={ok:()=>beep([660,880,1320],.11,'triangle'),bad:()=>beep([220,160],.18,'sawtooth',.07),tick:()=>beep([900],.04,'square',.03),win:()=>beep([523,659,784,1046,1318],.14,'triangle')};
+let soundOn=store.get('qs_sound',true),AC;
+function beep(fr,dur=.12,type='sine',vol=.12){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;
+  fr.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur);t+=dur*.8})}catch{}}
+const sfx={ok:()=>beep([660,880,1320],.11,'triangle'),bad:()=>beep([220,160],.18,'sawtooth',.07),tick:()=>beep([900],.04,'square',.03),
+  win:()=>beep([523,659,784,1046,1318],.14,'triangle'),hint:()=>beep([520,780],.09,'sine',.1),lvl:()=>beep([392,523,659,784],.1,'triangle'),
+  cnt:()=>beep([440],.12,'sine',.1),go:()=>beep([880],.25,'sine',.12),flip:()=>beep([300,500],.06,'sine',.06)};
 function paintSnd(){$('#snd').textContent=soundOn?'🔊':'🔇'}
 $('#snd').onclick=()=>{soundOn=!soundOn;store.set('qs_sound',soundOn);paintSnd()};paintSnd();
 
-/* ================== CONFETI ================== */
+/* ================== CONFETI / EFECTOS ================== */
 const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],raf;
 function resize(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',resize);resize();
-function confetti(n=140){
-  const cols=['#ffd23f','#e63946','#1d7bd8','#2a9d5c','#f2a516','#c77dff'];
-  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,
-    s:Math.random()*8+4,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,l:120+Math.random()*60});
-  if(!raf)loop();
-}
+function confetti(n=140){const cols=['#ffd23f','#ef476f','#118ab2','#06a77d','#f4a259','#c77dff'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*240,y:innerHeight*.35,vx:(Math.random()-.5)*15,vy:-Math.random()*15-4,s:Math.random()*8+4,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,l:130+Math.random()*60});
+  if(!raf)loop()}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0&&p.y<cv.height+20);
   parts.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
   raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,cv.width,cv.height),null)}
-function floatText(txt,color){const d=document.createElement('div');d.className='float';d.textContent=txt;d.style.color=color;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function floatText(t,c){const d=document.createElement('div');d.className='float';d.textContent=t;d.style.color=c;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
+function banner(t){const d=document.createElement('div');d.className='banner';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function ripple(btn,e){const r=btn.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='ripple';
+  d.style.width=d.style.height=s+'px';d.style.left=((e?.clientX??r.left+r.width/2)-r.left-s/2)+'px';d.style.top=((e?.clientY??r.top+r.height/2)-r.top-s/2)+'px';btn.appendChild(d);setTimeout(()=>d.remove(),600)}
 
-/* ================== JUEGO ================== */
-const TIME=20;
-let G=null, timerH=null;
+/* ================== INICIO ================== */
+const AVATARS=['🦊','🐼','🦉','🐸','🦁','🐯','🐨','🐙','🦄','🐢','🐬','🦜'];
+let avatar=store.get('qs_avatar','🦉');
+$('#avatars').innerHTML=AVATARS.map(a=>`<button class="av${a===avatar?' sel':''}" data-a="${a}" aria-label="Avatar ${a}">${a}</button>`).join('');
+$('#avatars').onclick=e=>{const b=e.target.closest('.av');if(!b)return;avatar=b.dataset.a;store.set('qs_avatar',avatar);
+  document.querySelectorAll('.av').forEach(x=>x.classList.toggle('sel',x===b));sfx.flip()};
+$('#name').value=store.get('qs_name','');
 $('#qcount').textContent=Q.length;
 
-function bestText(){
-  const b=store.get('qs_best',{});
-  const names={rapida:'Partida rápida',vidas:'Supervivencia',maraton:'Maratón'};
-  const parts=Object.keys(names).filter(k=>b[k]).map(k=>`${names[k]}: <b>${b[k].score}</b> pts (${esc(b[k].name)})`);
-  $('#best').innerHTML=parts.length?'🏅 Récords en este dispositivo — '+parts.join(' · '):'';
+let selTopics=new Set(store.get('qs_topics',Object.keys(TOPICS)).filter(t=>TOPICS[t]));
+if(!selTopics.size)selTopics=new Set(Object.keys(TOPICS));
+function paintTopics(){
+  $('#topics').innerHTML=Object.entries(TOPICS).map(([t,o])=>{const n=Q.filter(q=>q.t===t).length;
+    return `<button class="chipt${selTopics.has(t)?' sel':''}" data-t="${esc(t)}">${o.i} ${esc(t)} <small>${n}</small></button>`}).join('');
+  $('#all-topics').textContent=selTopics.size===Object.keys(TOPICS).length?'Ninguno':'Todos';
 }
-bestText();
-$('#name').value=store.get('qs_name','');
+$('#topics').onclick=e=>{const b=e.target.closest('.chipt');if(!b)return;const t=b.dataset.t;
+  selTopics.has(t)?selTopics.delete(t):selTopics.add(t);store.set('qs_topics',[...selTopics]);paintTopics();sfx.flip()};
+$('#all-topics').onclick=()=>{selTopics=selTopics.size===Object.keys(TOPICS).length?new Set():new Set(Object.keys(TOPICS));store.set('qs_topics',[...selTopics]);paintTopics()};
+paintTopics();
 
-document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.mode));
+function bestText(){const b=store.get('qs_best',{}),names={rapida:'⚡ Rápida',vidas:'❤️ Supervivencia',maraton:'🏃 Maratón'};
+  const p=Object.keys(names).filter(k=>b[k]).map(k=>`${names[k]}: <b>${b[k].score.toLocaleString('es')}</b> pts ${esc(b[k].av||'')} ${esc(b[k].name)}`);
+  const got=store.get('qs_badges',[]);
+  $('#best').innerHTML=(p.length?'🏆 Récords en este dispositivo — '+p.join(' · '):'')+(got.length?`<br>🏅 Logros desbloqueados: <b>${got.length}/${BADGES.length}</b>`:'');}
 
-function start(mode, list){
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
+  if(b.dataset.mode==='tarjetas')return startCards();
+  if(!selTopics.size){toast('Elige al menos un tema 🙂');return}
+  start(b.dataset.mode)});
+
+/* ================== JUEGO ================== */
+const TIME=20;let G=null,timerH=null;
+function countdown(cb){const c=$('#count'),n=$('#count-n');let i=3;c.classList.add('on');
+  const step=()=>{if(i===0){n.textContent='¡YA!';sfx.go();n.style.animation='none';n.offsetHeight;n.style.animation='';setTimeout(()=>{c.classList.remove('on');cb()},550);return}
+    n.textContent=i;sfx.cnt();n.style.animation='none';n.offsetHeight;n.style.animation='';i--;setTimeout(step,650)};step()}
+
+function start(mode,list){
   const name=$('#name').value.trim()||'Jugador';store.set('qs_name',name);
-  let qs = list ? shuffle(list) : shuffle(Q);
-  if(!list && mode==='rapida') qs=qs.slice(0,20);
-  G={mode,name,qs,i:0,score:0,streak:0,best:0,ok:0,bad:0,lives:mode==='vidas'?3:null,wrong:[],timed:mode!=='estudio',locked:false};
-  show('s-game');render();
+  let pool=list||Q.filter(q=>selTopics.has(q.t));
+  let qs=shuffle(pool);
+  if(!list&&mode==='rapida')qs=qs.slice(0,15);
+  const study=mode==='estudio';
+  G={mode,name,qs,i:0,score:0,streak:0,best:0,ok:0,bad:0,lives:mode==='vidas'?3:null,wrong:[],timed:!study,locked:false,
+     hints:{clue:study?Infinity:3,f50:study?Infinity:3,time:study?Infinity:3},hintsUsed:0,usedNow:false,level:1,
+     byTopic:{},fast:0,noHintStreak:0,maxNoHint:0};
+  $('#h-player').textContent=`${avatar} ${name}`;
+  show('s-game');countdown(render);
 }
-
-function render(){
-  const q=G.qs[G.i];G.locked=false;
-  $('#h-prog').textContent=G.mode==='vidas'?`Pregunta ${G.i+1}`:`${G.i+1}/${G.qs.length}`;
-  $('#h-bar').style.width=(G.mode==='vidas'?Math.min(100,G.i/G.qs.length*100):(G.i/G.qs.length*100))+'%';
+function setTopicColor(t){const c=(TOPICS[t]||{}).c||'#6d4aff';const card=$('#qcard');card.style.setProperty('--tc',c);card.style.setProperty('--tcl',hexA(c,.12))}
+function paintHUD(){
+  $('#h-prog').textContent=G.mode==='vidas'?`#${G.i+1}`:`${G.i+1}/${G.qs.length}`;
+  $('#h-bar').style.width=((G.i)/G.qs.length*100)+'%';
   $('#h-lives').style.display=G.lives!=null?'':'none';
-  if(G.lives!=null)$('#h-lives').textContent='❤️'.repeat(G.lives)+'🖤'.repeat(3-G.lives);
-  $('#h-score').textContent=G.score+' pts';
-  const st=$('#h-streak');st.style.display=G.streak>=2?'':'none';st.textContent=`🔥 x${G.streak}`;
-  $('#q-topic').textContent=q.t;$('#q-text').textContent=q.q;
-  const box=$('#answers');box.innerHTML='';
-  let opts;
-  if('tf' in q){box.className='answers tf';opts=[{txt:'✔ Verdadero',ok:q.tf===true},{txt:'✘ Falso',ok:q.tf===false}];}
-  else{box.className='answers';opts=shuffle([{txt:q.a,ok:true},...q.w.slice(0,3).map(w=>({txt:w,ok:false}))]);}
+  if(G.lives!=null)$('#h-lives').textContent='❤️'.repeat(G.lives)+'🖤'.repeat(Math.max(0,3-G.lives));
+  $('#h-score').textContent=G.score.toLocaleString('es')+' pts';
+  $('#h-level').textContent=`⭐ Nivel ${G.level}`;
+  const m=Math.min(1+0.1*Math.max(0,G.streak-1),2);
+  $('#combo-m').style.width=Math.min(100,G.streak/10*100)+'%';$('#combo-x').textContent='x'+m.toFixed(1);
+  $('#combo-t').textContent=G.streak>=2?`🔥 Racha de ${G.streak}`:'Racha';$('#combo').classList.toggle('hot',G.streak>=5);
+  const lim=v=>v===Infinity?'∞':v;
+  $('#n-clue').textContent=lim(G.hints.clue);$('#n-5050').textContent=lim(G.hints.f50);$('#n-time').textContent=lim(G.hints.time);
+  $('#hint-note').textContent=G.mode==='estudio'?'Pistas ilimitadas en modo estudio':'Usar ayuda reduce los puntos de la pregunta a la mitad';
+}
+function render(){
+  const q=G.qs[G.i];G.locked=false;G.usedNow=false;G.cut=false;G.clueShown=false;
+  setTopicColor(q.t);paintHUD();
+  const card=$('#qcard');card.classList.remove('in');card.offsetWidth;card.classList.add('in');
+  $('#q-topic').textContent=`${(TOPICS[q.t]||{}).i||''} ${q.t}`;$('#q-text').textContent=q.q;
+  const box=$('#answers');box.innerHTML='';let opts;
+  if('tf' in q){box.className='answers tf';opts=[{txt:'✔ Verdadero',ok:q.tf===true},{txt:'✘ Falso',ok:q.tf===false}]}
+  else{box.className='answers';opts=shuffle([{txt:q.a,ok:true},...q.w.slice(0,3).map(w=>({txt:w,ok:false}))])}
   opts.forEach((o,k)=>{const b=document.createElement('button');b.className='ans';b.innerHTML=`<span class="k">${k+1}</span>${esc(o.txt)}`;
-    b.dataset.ok=o.ok?'1':'';b.onclick=()=>answer(b);box.appendChild(b)});
-  $('#feedback').className='feedback';$('#next').className='next';
+    b.dataset.ok=o.ok?'1':'';b.dataset.txt=o.txt;b.onclick=e=>{ripple(b,e);answer(b)};box.appendChild(b)});
+  $('#clue').className='clue';$('#feedback').className='feedback';$('#next').className='next';
+  $('#hints').style.display='';
+  $('#hint-5050').disabled=('tf' in q)||G.hints.f50<=0;
+  $('#hint-clue').disabled=G.hints.clue<=0;
+  $('#hint-time').disabled=!G.timed||G.hints.time<=0;
+  $('#hint-time').style.display=G.timed?'':'none';
   $('#timer').style.visibility=G.timed?'visible':'hidden';
   clearInterval(timerH);
-  if(G.timed){G.left=TIME;G.t0=performance.now();tick();timerH=setInterval(tick,100);}
+  if(G.timed){G.deadline=performance.now()+TIME*1000;G.total=TIME;G.lastS=null;tick();timerH=setInterval(tick,100)}
 }
 function tick(){
-  const el=(performance.now()-G.t0)/1000;const left=Math.max(0,TIME-el);
-  const s=Math.ceil(left);if(s!==G.lastS&&s<=5&&s>0)sfx.tick();G.lastS=s;
+  const left=Math.max(0,(G.deadline-performance.now())/1000);const s=Math.ceil(left);
+  if(s!==G.lastS&&s<=5&&s>0)sfx.tick();G.lastS=s;G.left=left;
   $('#t-num').textContent=s;
-  const ring=$('#t-ring');ring.style.strokeDashoffset=144.5*(1-left/TIME);ring.style.stroke=left<5?'#ef4444':left<10?'#f2a516':'#6d4aff';
-  G.left=left;if(left<=0){clearInterval(timerH);answer(null);}
+  const ring=$('#t-ring');ring.style.strokeDashoffset=157.1*(1-Math.min(1,left/G.total));
+  ring.style.stroke=left<5?'#ef4444':left<10?'#f4a259':'#6d4aff';$('#timer').classList.toggle('panic',left<5&&left>0);
+  if(left<=0){clearInterval(timerH);answer(null)}
 }
-function answer(btn){
-  if(G.locked)return;G.locked=true;clearInterval(timerH);
-  const q=G.qs[G.i];const btns=[...document.querySelectorAll('.ans')];
-  btns.forEach(b=>{b.disabled=true;if(b.dataset.ok)b.classList.add('right');else if(b!==btn)b.classList.add('dim')});
-  const ok=btn&&btn.dataset.ok;
-  const fb=$('#feedback');
-  const correctTxt='tf' in q?(q.tf?'Verdadero':'Falso'):q.a;
-  if(ok){
-    G.ok++;G.streak++;G.best=Math.max(G.best,G.streak);
-    const base=G.timed?Math.round(500+500*(G.left/TIME)):500;
-    const mult=Math.min(1+0.1*(G.streak-1),2);
-    const pts=Math.round(base*mult);G.score+=pts;
-    sfx.ok();floatText(`+${pts}`,'#ffd23f');if(G.streak>0&&G.streak%5===0){confetti(80);floatText(`🔥 ¡Racha de ${G.streak}!`,'#fff')}
-    fb.className='feedback on ok';fb.innerHTML=`<b class="big">${esc(pick(['¡Correcto! 🎉','¡Excelente! ⭐','¡Eso es! 💪','¡Bien ahí! 🙌','¡Perfecto! ✨']))}</b>${esc(q.e||'')}`;
-  }else{
-    G.bad++;G.streak=0;G.wrong.push({q,given:btn?btn.textContent.replace(/^\d/,'').trim():'(Se acabó el tiempo)',correct:correctTxt});
-    if(btn)btn.classList.add('wrong');sfx.bad();
-    if(G.lives!=null){G.lives--;$('#h-lives').textContent='❤️'.repeat(G.lives)+'🖤'.repeat(3-G.lives)}
-    fb.className='feedback on no';fb.innerHTML=`<b class="big">${btn?'Incorrecto 😬':'⏰ ¡Tiempo!'}</b>Respuesta correcta: <b>${esc(correctTxt)}</b><br>${esc(q.e||'')}`;
+/* ---- pistas ---- */
+function useHint(kind){
+  if(!G||G.locked)return;const q=G.qs[G.i];
+  if(kind==='clue'){
+    if(G.hints.clue<=0||G.clueShown)return;
+    G.hints.clue--;G.clueShown=true;
+    const topicH=(TOPICS[q.t]||{}).h||'';
+    $('#clue').innerHTML=`💡 <b>Pista:</b> ${q.h||topicH}${q.h&&topicH?`<div style="margin-top:6px;font-size:13.5px;opacity:.85">📝 Recuerda: ${topicH}</div>`:''}`;
+    $('#clue').className='clue on';$('#hint-clue').disabled=true;
+  }else if(kind==='f50'){
+    if(G.hints.f50<=0||G.cut||'tf' in q)return;
+    G.hints.f50--;G.cut=true;
+    shuffle([...document.querySelectorAll('.ans')].filter(b=>!b.dataset.ok)).slice(0,2).forEach(b=>{b.classList.add('gone');b.disabled=true});
+    $('#hint-5050').disabled=true;
+  }else if(kind==='time'){
+    if(G.hints.time<=0||!G.timed)return;
+    G.hints.time--;G.deadline+=10000;G.total=Math.max(G.total,(G.deadline-performance.now())/1000);floatText('+10 s','#7afcff');
+    if(G.hints.time<=0)$('#hint-time').disabled=true;
   }
-  $('#h-score').textContent=G.score+' pts';
-  const st=$('#h-streak');st.style.display=G.streak>=2?'':'none';st.textContent=`🔥 x${G.streak}`;
-  $('#next').className='next on';
-  $('#next-btn').textContent=(isOver()?'Ver resultados 🏁':'Siguiente ➜');
-  $('#next-btn').focus({preventScroll:true});
+  if(!G.usedNow){G.hintsUsed++;G.usedNow=true}
+  sfx.hint();vibrate(15);paintHUD();
+  if(kind==='clue')$('#hint-clue').disabled=true;
+  if(kind==='f50')$('#hint-5050').disabled=true;
 }
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-function isOver(){return (G.lives!=null&&G.lives<=0)||G.i>=G.qs.length-1}
+$('#hint-clue').onclick=()=>useHint('clue');$('#hint-5050').onclick=()=>useHint('f50');$('#hint-time').onclick=()=>useHint('time');
+
+function answer(btn){
+  if(G.locked)return;G.locked=true;clearInterval(timerH);$('#timer').classList.remove('panic');
+  const q=G.qs[G.i];const btns=[...document.querySelectorAll('.ans')];
+  btns.forEach(b=>{b.disabled=true;if(b.dataset.ok){b.classList.remove('gone');b.classList.add('right')}else if(b!==btn)b.classList.add('dim')});
+  ['#hint-clue','#hint-5050','#hint-time'].forEach(s=>$(s).disabled=true);
+  const ok=btn&&btn.dataset.ok;const fb=$('#feedback');
+  const correctTxt='tf' in q?(q.tf?'Verdadero':'Falso'):q.a;
+  const bt=G.byTopic[q.t]=G.byTopic[q.t]||{ok:0,n:0};bt.n++;
+  if(ok){
+    G.ok++;bt.ok++;G.streak++;G.best=Math.max(G.best,G.streak);
+    if(G.usedNow)G.noHintStreak=0;else{G.noHintStreak++;G.maxNoHint=Math.max(G.maxNoHint,G.noHintStreak)}
+    if(G.timed&&G.left>=TIME-5)G.fast++;
+    let base=G.timed?Math.round(500+500*Math.min(1,G.left/TIME)):500;
+    if(G.usedNow)base=Math.round(base/2);
+    const mult=Math.min(1+0.1*(G.streak-1),2);const pts=Math.round(base*mult);G.score+=pts;
+    sfx.ok();vibrate(25);floatText(`+${pts}`,'#ffd23f');
+    const sc=$('#h-score');sc.classList.add('bump');setTimeout(()=>sc.classList.remove('bump'),200);
+    if(G.streak%5===0){confetti(90);banner(`🔥 ¡Racha de ${G.streak}!`)}
+    const lv=1+Math.floor(G.ok/5);if(lv>G.level){G.level=lv;setTimeout(()=>{banner(`⭐ ¡Subiste al nivel ${lv}!`);sfx.lvl()},G.streak%5===0?900:0)}
+    if(G.mode==='vidas'&&G.ok%10===0&&G.lives<5){G.lives++;setTimeout(()=>floatText('❤️ +1 vida','#ff7eb3'),400)}
+    fb.className='feedback on ok';
+    fb.innerHTML=`<b class="big">${esc(pick(['¡Correcto! 🎉','¡Excelente! ⭐','¡Eso es! 💪','¡Bien ahí! 🙌','¡Perfecto! ✨','¡Crack! 🚀']))}${G.usedNow?' <small style="font-weight:600;font-size:13px">(con ayuda: ½ puntos)</small>':''}</b>${esc(q.e||'')}`;
+  }else{
+    G.bad++;G.streak=0;G.noHintStreak=0;
+    G.wrong.push({q,given:btn?btn.dataset.txt:'(Se acabó el tiempo)',correct:correctTxt});
+    if(btn)btn.classList.add('wrong');sfx.bad();vibrate([40,40,40]);
+    if(G.lives!=null)G.lives--;
+    fb.className='feedback on no';
+    fb.innerHTML=`<b class="big">${btn?pick(['Casi… 😬','¡Uy! No era esa 🙈','Incorrecto 😕']):'⏰ ¡Se acabó el tiempo!'}</b>Respuesta correcta: <b>${esc(correctTxt)}</b><br>${esc(q.e||'')}`;
+  }
+  paintHUD();
+  $('#next').className='next on';$('#next-btn').textContent=isOver()?'Ver resultados 🏁':'Siguiente ➜';
+  $('#next-btn').focus({preventScroll:true});
+  setTimeout(()=>$('#next').scrollIntoView({behavior:'smooth',block:'nearest'}),150);
+}
+function isOver(){return(G.lives!=null&&G.lives<=0)||G.i>=G.qs.length-1}
 $('#next-btn').onclick=next;
 function next(){if(!G||!G.locked)return;if(isOver())return end();G.i++;render()}
 $('#quit').onclick=()=>{if(confirm('¿Salir de la partida? Perderás el progreso.')){clearInterval(timerH);G=null;bestText();show('s-home')}};
 
 document.addEventListener('keydown',e=>{
-  if(!$('#s-game').classList.contains('on')||!G)return;
-  if(!G.locked&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('.ans')[+e.key-1];if(b)b.click()}
-  else if(G.locked&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}
+  if(e.target.tagName==='INPUT')return;
+  if($('#s-game').classList.contains('on')&&G){
+    if(!G.locked&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('.ans')[+e.key-1];if(b&&!b.disabled)b.click()}
+    else if(!G.locked&&(e.key==='h'||e.key==='H'))useHint('clue');
+    else if(G.locked&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}
+  }else if($('#s-cards').classList.contains('on')){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();flipCard()}
+    else if(e.key==='ArrowRight')cardGo(1);else if(e.key==='ArrowLeft')cardGo(-1);
+  }
 });
 
+/* ================== LOGROS ================== */
+const BADGES=[
+  {id:'first',i:'🎯',n:'Primer acierto',d:'Acierta tu primera pregunta',t:g=>g.ok>=1},
+  {id:'streak5',i:'🔥',n:'En llamas',d:'Racha de 5 aciertos',t:g=>g.best>=5},
+  {id:'streak10',i:'☄️',n:'Imparable',d:'Racha de 10 aciertos',t:g=>g.best>=10},
+  {id:'nohint',i:'🧠',n:'Cerebrito',d:'8 aciertos seguidos sin pistas',t:g=>g.maxNoHint>=8},
+  {id:'fast',i:'⚡',n:'Velocista',d:'5 respuestas correctas en menos de 5 s',t:g=>g.fast>=5},
+  {id:'perfect',i:'💎',n:'Perfecto',d:'100 % en una partida de 10+ preguntas',t:g=>g.bad===0&&g.ok>=10},
+  {id:'survivor',i:'🛡️',n:'Superviviente',d:'Llega a 25 aciertos en Supervivencia',t:g=>g.mode==='vidas'&&g.ok>=25},
+  {id:'marathon',i:'🏅',n:'Maratonista',d:'Termina un Maratón con 80 %+',t:g=>g.mode==='maraton'&&g.ok/(g.ok+g.bad)>=.8&&g.ok+g.bad>=40},
+  {id:'level5',i:'🌟',n:'Nivel 5',d:'Alcanza el nivel 5 en una partida',t:g=>g.level>=5},
+];
+
+/* ================== RESULTADOS ================== */
 function end(){
   clearInterval(timerH);
-  const total=G.ok+G.bad, acc=total?Math.round(G.ok/total*100):0;
+  const total=G.ok+G.bad,acc=total?Math.round(G.ok/total*100):0;
   $('#r-score').textContent=G.score.toLocaleString('es')+' pts';
-  $('#r-ok').textContent=G.ok;$('#r-bad').textContent=G.bad;$('#r-acc').textContent=acc+'%';$('#r-streak').textContent=G.best;
-  let medal='📘',title='¡Sigue practicando!';
-  if(acc>=90){medal='🏆';title=`¡Increíble, ${G.name}!`}else if(acc>=75){medal='🥇';title=`¡Muy bien, ${G.name}!`}else if(acc>=60){medal='🥈';title=`¡Buen trabajo, ${G.name}!`}else if(acc>=40){medal='🥉';title=`¡Vas por buen camino, ${G.name}!`}
+  $('#r-ok').textContent=G.ok;$('#r-bad').textContent=G.bad;$('#r-acc').textContent=acc+'%';$('#r-streak').textContent=G.best;$('#r-hints').textContent=G.hintsUsed;
+  let medal='📘',title=`¡Sigue practicando, ${G.name}!`,stars=0;
+  if(acc>=90){medal='🏆';title=`¡Increíble, ${G.name}!`;stars=3}else if(acc>=75){medal='🥇';title=`¡Muy bien, ${G.name}!`;stars=2}
+  else if(acc>=55){medal='🥈';title=`¡Buen trabajo, ${G.name}!`;stars=1}else if(acc>=40){medal='🥉';title=`¡Vas por buen camino, ${G.name}!`}
   $('#r-medal').textContent=medal;$('#r-title').textContent=title;
+  $('#r-stars').innerHTML=[0,1,2].map(i=>`<i>${i<stars?'⭐':'☆'}</i>`).join('');
   const modeName={rapida:'Partida rápida',vidas:'Supervivencia',maraton:'Maratón',estudio:'Modo estudio',errores:'Repaso de errores'}[G.mode];
-  let sub=`${modeName} · ${total} preguntas respondidas`;
-  if(['rapida','vidas','maraton'].includes(G.mode)){
-    const b=store.get('qs_best',{});
-    if(!b[G.mode]||G.score>b[G.mode].score){b[G.mode]={score:G.score,name:G.name};store.set('qs_best',b);sub+=' · 🎉 ¡Nuevo récord!';}
-  }
+  let sub=`${avatar} ${modeName} · ${total} preguntas · nivel ${G.level}`;
+  if(['rapida','vidas','maraton'].includes(G.mode)){const b=store.get('qs_best',{});
+    if(!b[G.mode]||G.score>b[G.mode].score){b[G.mode]={score:G.score,name:G.name,av:avatar};store.set('qs_best',b);if(G.score>0)sub+=' · 🎉 ¡Nuevo récord!'}}
   $('#r-sub').textContent=sub;
+  // por tema
+  $('#r-topics').innerHTML=Object.entries(G.byTopic).sort((a,b)=>b[1].n-a[1].n).map(([t,v])=>{const p=Math.round(v.ok/v.n*100),c=(TOPICS[t]||{}).c||'#6d4aff';
+    return `<div class="tbar"><div class="tl"><span>${(TOPICS[t]||{}).i||''} ${esc(t)}</span><span>${v.ok}/${v.n} · ${p}%</span></div><div class="tt"><i data-w="${p}" style="background:${c}"></i></div></div>`}).join('')||'<div class="sub">Sin datos</div>';
+  setTimeout(()=>document.querySelectorAll('#r-topics .tt i').forEach(i=>i.style.width=i.dataset.w+'%'),60);
+  // logros
+  const got=new Set(store.get('qs_badges',[]));const fresh=[];
+  BADGES.forEach(b=>{if(b.t(G)&&!got.has(b.id)){got.add(b.id);fresh.push(b)}});store.set('qs_badges',[...got]);
+  $('#r-badges').innerHTML=BADGES.map(b=>`<div class="badge${got.has(b.id)?' got':''}"><div class="bi">${b.i}</div><b>${b.n}${fresh.includes(b)?' 🆕':''}</b><span>${b.d}</span></div>`).join('');
+  // errores
   const rv=$('#review');
   if(G.wrong.length){rv.style.display='';rv.innerHTML=`<h3 style="margin:10px 0">❌ Repasa tus errores (${G.wrong.length})</h3>`+G.wrong.map(w=>`<details><summary>${esc(w.q.q)}</summary>
-    <div class="ra">Tu respuesta: <span class="y">${esc(w.given)}</span></div><div class="ra">Correcta: <span class="c"><b>${esc(w.correct)}</b></span></div><div class="ra" style="color:#555">${esc(w.q.e||'')}</div></details>`).join('');}
-  else{rv.style.display='none'}
+    <div class="ra">Tu respuesta: <span class="y">${esc(w.given)}</span></div><div class="ra">Correcta: <span class="c"><b>${esc(w.correct)}</b></span></div><div class="ra" style="color:#555">${esc(w.q.e||'')}</div></details>`).join('')}
+  else rv.style.display='none';
   $('#retry-wrong').style.display=G.wrong.length?'':'none';
-  show('s-end');if(acc>=60){confetti(200);sfx.win()}
+  show('s-end');
+  if(acc>=55){confetti(220);sfx.win()}
+  if(fresh.length)setTimeout(()=>banner(`🏅 ¡Logro: ${fresh[0].n}!`),700);
 }
 $('#again').onclick=()=>start(G.mode==='errores'?'rapida':G.mode);
 $('#retry-wrong').onclick=()=>start('errores',G.wrong.map(w=>w.q));
 $('#home').onclick=()=>{bestText();show('s-home')};
 $('#share').onclick=async()=>{
-  const txt=`¡Saqué ${G.score} puntos (${G.ok}/${G.ok+G.bad}) en el quiz de Sociología e Interculturalidad! ¿Me superas? 🌎`;
+  const txt=`${avatar} ¡Saqué ${G.score.toLocaleString('es')} puntos (${G.ok}/${G.ok+G.bad}) en el quiz de Sociología e Interculturalidad! ¿Me superas? 🌎`;
   const url=location.href.split('#')[0];
   if(navigator.share){try{await navigator.share({title:'Quiz Sociología e Interculturalidad',text:txt,url});return}catch{}}
-  try{await navigator.clipboard.writeText(txt+' '+url);toast('¡Enlace copiado! Pégalo donde quieras 📋')}catch{toast(url)}
+  try{await navigator.clipboard.writeText(txt+' '+url);toast('¡Copiado! Pégalo donde quieras 📋')}catch{toast(url)}
 };
+
+/* ================== TARJETAS ================== */
+let C=null;
+function startCards(){C={order:shuffle(CARDS.map((_,i)=>i)),i:0,know:new Set(),rev:new Set()};show('s-cards');paintCard()}
+function paintCard(){
+  const idx=C.order[C.i],[q,a]=CARDS[idx];
+  $('#flip').classList.remove('on');
+  setTimeout(()=>{
+    $('#c-num').textContent=`Pregunta ${idx+1} del curso`;$('#c-q').textContent=q;
+    $('#c-a').innerHTML=Array.isArray(a)?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div style="margin-top:10px;font-size:13.5px;opacity:.75">${a.length} elementos · Sigla: <b>${a.map(x=>x[0]).join('-')}</b></div>`:esc(a);
+  },C.flipped?250:0);C.flipped=false;
+  $('#c-prog').textContent=`${C.i+1}/${C.order.length}`;$('#c-bar').style.width=((C.i+1)/C.order.length*100)+'%';
+  $('#c-know').textContent=`✔ ${C.know.size}`;$('#c-rev').textContent=`↻ ${C.rev.size}`;
+  $('#c-foot').textContent=C.i===C.order.length-1?(C.rev.size?`Te quedan ${C.rev.size} por repasar: al pulsar «Siguiente» volverán a salir.`:'¡Última tarjeta!'):'';
+}
+function flipCard(){$('#flip').classList.toggle('on');C.flipped=$('#flip').classList.contains('on');sfx.flip()}
+$('#flip').onclick=flipCard;
+function cardGo(d){
+  if(d>0&&C.i===C.order.length-1){
+    if(C.rev.size){C.order=shuffle([...C.rev]);C.rev=new Set();C.i=0;banner('↻ Repasando las que faltan');paintCard();return}
+    confetti(160);sfx.win();banner('🎉 ¡Terminaste las tarjetas!');setTimeout(()=>show('s-home'),1600);return}
+  C.i=Math.max(0,Math.min(C.order.length-1,C.i+d));paintCard()}
+$('#c-next').onclick=()=>cardGo(1);$('#c-prev').onclick=()=>cardGo(-1);
+$('#c-ok').onclick=()=>{const id=C.order[C.i];C.know.add(id);C.rev.delete(id);floatText('✔','#22c55e');sfx.ok();cardGo(1)};
+$('#c-again').onclick=()=>{const id=C.order[C.i];C.rev.add(id);C.know.delete(id);sfx.hint();cardGo(1)};
+$('#cards-quit').onclick=()=>{bestText();show('s-home')};
+// deslizar en móvil
+(()=>{let x0=null;const f=$('#flip');f.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  f.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60){e.preventDefault();cardGo(dx<0?1:-1)}x0=null})})();
+
+bestText();
+
+/* ================== PANTALLA DE CARGA ================== */
+(()=>{
+  const tips=['💡 Usa la pista si te trabas: cuesta la mitad de los puntos, pero te ayuda a aprender.',
+    '🔥 Encadena aciertos: tu multiplicador sube hasta x2.0.',
+    '🧠 Raza = rasgos del cuerpo; etnia = cultura, historia y lengua.',
+    '🧪 Proceso de investigación: D-R-F-S-R-I-E (7 pasos).',
+    '🔬 Método científico: T-D-I-F-E-R-A-I (8 pasos).',
+    '🪜 Factores ≠ sistemas: poder y prestigio son factores; las castas son un sistema.',
+    '🃏 Prueba el modo Tarjetas para memorizar las 30 preguntas del curso.'];
+  const steps=[[18,'Cargando conceptos…'],[38,'Barajando '+Q.length+' preguntas…'],[58,'Escondiendo pistas 💡…'],[78,'Afinando los sonidos 🔊…'],[100,'¡Listo!']];
+  $('#ld-tip').textContent=pick(tips);
+  let i=0;const bar=$('#ld-bar'),st=$('#ld-step');
+  const go=()=>{if(i>=steps.length){setTimeout(()=>{$('#loader').classList.add('hide');setTimeout(()=>$('#loader').remove(),700)},250);return}
+    bar.style.width=steps[i][0]+'%';st.textContent=steps[i][1];i++;setTimeout(go,i===3?520:380)};
+  setTimeout(go,200);
+})();
 </script>
 </body>
 </html>
